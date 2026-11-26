@@ -198,3 +198,7 @@ Atalhos do ambiente: `npm run validacao:preparar`, `npm run validacao:fotos` e `
 ## Vídeo de demonstração
 Roteiro, narração, legendas e checklist: [docs/video/](docs/video/).
 Link do vídeo: [preencher].
+
+## Manual do usuário
+Texto, auditoria e guia de capturas: [docs/manual/](docs/manual/).
+PDF a gerar após inserir os prints e revisar a impressão: [manual-usuario.pdf](docs/manual/manual-usuario.pdf).
