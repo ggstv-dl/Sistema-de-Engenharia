@@ -63,3 +63,6 @@ docs/video/*.mp4
 docs/video/*.mkv
 docs/video/*.webm
 docs/video/bruto/
+
+# Prévia autocontida do manual (gerada localmente; prints e PDF permanecem versionáveis).
+docs/manual/manual-usuario.html
