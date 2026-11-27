@@ -9,7 +9,7 @@
 | Integridade inicial | 142 arquivos rastreados; alterações locais preexistentes em .dockerignore e docs/2026-10-26.md, excluídas desta entrega. | git ls-files -z; git status --short; hashes dos arquivos anteriores |
 | Histórico disponível | Repositório não raso. Foi lido o histórico completo de todas as referências locais; isso não verifica o estado atual do serviço remoto. | git rev-parse --is-shallow-repository; git log --all --reverse --format='%h %ad %s' --date=short |
 | Documento anterior | Versão 3.0, seção 16 e Tabela 07 da seção 18: não encontrados nos arquivos atuais de docs/ ou README. A busca textual dos códigos encontrou apenas RN04 no contrato; comentários do schema também indicam RF01, RF04 e RF05, sem seus critérios completos. | find docs -type f; busca Node em Markdown rastreado por v3.0, versão 3.0, Tabela 07, RF, RN e RNF; prisma/schema.prisma:61; docs/contrato-api.md:70 |
-| Continuidade editorial | Versão 4.0, seções 26–31, última Figura 15 e Tabela 10 foram convenções recebidas no pedido, NÃO VERIFICADAS no documento anterior. Devem ser confirmadas antes de inserir no Word. | Documento anterior não encontrado pela busca acima; convenção editorial explícita do pedido |
+| Continuidade editorial | Versão 4.0, seções 26–31, última Figura 15 e Tabela 10 foram convenções recebidas no pedido, NÃO VERIFICADAS no documento anterior. Devem ser confirmadas antes de inserir no Word. | docs/documento-final/secoes-26-31.md:161; convenção editorial do pedido, sem confirmação do documento anterior |
 | Resultados de validação | resultados.md existe como guia e contém exemplos declaradamente fictícios; não contém respostas reais processadas. | docs/validacao/resultados.md:1; docs/validacao/resultados.md:29; docs/melhorias-implementadas.md:7 |
 | Lista priorizada de melhorias | docs/validacao/melhorias.md: não encontrado. | Node fs.existsSync; docs/congelamento.md:12 |
 | Auditoria formal de UX | docs/ux/auditoria-ui-ux.md: não encontrado. Não há base para contar gravidades ou correções dessa auditoria. | Node fs.existsSync; find docs -type f |
@@ -26,13 +26,13 @@ As datas são de confirmação do commit, com o offset registrado pelo Git. Não
 | Último commit da base | 1dfef91, 26/11/2026, docs(manual): guia de capturas e impressão | Mesmo último commit cronológico | git log 1dfef91 --format='%h %cI %s'; ordenação por data |
 | Commit adicional fora da ancestralidade da base | Não incluído | 99c4295, 22/10/2026, feat: configura estrutura inicial do CRM | Comparação dos conjuntos de git log 1dfef91 e git log --all na abertura |
 | Outubro de 2026 | 44 | 45 | Agregação Node de git log 1dfef91 e git log 1dfef91 99c4295 --format='%cI' |
-| Novembro de 2026 | 56 | 56 | Mesmo comando e agrupamento pelos sete primeiros caracteres da data |
+| Novembro de 2026 | 56 | 56 | git log 1dfef91 99c4295 --format='%cI'; agrupamento Node por mês |
 | feat | 39 | 40 | git log 1dfef91 e git log 1dfef91 99c4295 --format='%s'; expressão de prefixo convencional |
-| fix | 3 | 3 | Mesmo comando; prefixo fix, com escopo opcional |
-| docs | 17 | 17 | Mesmo comando; prefixo docs, com escopo opcional |
-| test | 2 | 2 | Mesmo comando; prefixo test, com escopo opcional |
-| chore | 12 | 12 | Mesmo comando; prefixo chore, com escopo opcional |
-| Outros | 27 | 27 | Mesmo comando; mensagens de merge, build, exclusão e demais não classificadas nos prefixos acima |
+| fix | 3 | 3 | git log 1dfef91 99c4295 --format='%s'; contagem Node de fix |
+| docs | 17 | 17 | git log 1dfef91 99c4295 --format='%s'; contagem Node de docs |
+| test | 2 | 2 | git log 1dfef91 99c4295 --format='%s'; contagem Node de test |
+| chore | 12 | 12 | git log 1dfef91 99c4295 --format='%s'; contagem Node de chore |
+| Outros | 27 | 27 | git log 1dfef91 99c4295 --format='%s'; contagem Node dos demais prefixos |
 | Branches locais | 19 antes da nova branch; 20 após criar docs/documento-final | Não representa branches atuais do GitHub | git for-each-ref refs/heads; git switch -c docs/documento-final |
 | Referências remotas locais | 22 branches de rastreamento e um atalho simbólico origin/HEAD | Apenas referências já disponíveis | git branch -a; git for-each-ref refs/remotes |
 | Tags | Nenhuma, inclusive v1.0 | Nenhuma | git tag --list; git tag --list v1.0 |
@@ -40,7 +40,7 @@ As datas são de confirmação do commit, com o offset registrado pelo Git. Não
 | Grupo | Branches existentes no corte | Fonte (arquivo:linha ou comando) |
 |---|---|---|
 | Locais de documentação e organização | chore/ambiente; chore/congelamento; docs/manual; docs/ted03; docs/ted03-prints; docs/validacao; docs/validacao-resultados; docs/video; main | git branch -a, antes de criar a nova branch |
-| Locais de implementação | feat/clientes-front; feat/clientes-projetos-api; feat/contrato-auth; feat/melhorias-validacao; feat/orcamentos-api; feat/orcamentos-front; feat/rdo-api; feat/rdo-front; feat/upload-versionado; feat/validacao-ambiente | Mesmo comando |
+| Locais de implementação | feat/clientes-front; feat/clientes-projetos-api; feat/contrato-auth; feat/melhorias-validacao; feat/orcamentos-api; feat/orcamentos-front; feat/rdo-api; feat/rdo-front; feat/upload-versionado; feat/validacao-ambiente | git branch -a no levantamento inicial |
 | Nova branch desta entrega | docs/documento-final, criada de docs/manual sem trocar a base de contagem | git switch -c docs/documento-final; git branch --show-current |
 | Rastreamento remoto | origin/chore/ambiente; origin/chore/congelamento; origin/crm-inicial-local; origin/docs/ted03; origin/docs/validacao; origin/docs/validacao-resultados; origin/docs/video; origin/feat/clientes-front; origin/feat/clientes-projetos-api; origin/feat/contrato-auth; origin/feat/melhorias-validacao; origin/feat/orcamentos-api; origin/feat/orcamentos-front; origin/feat/rdo-api; origin/feat/rdo-front; origin/feat/upload-versionado; origin/feat/validacao-ambiente; origin/front/login; origin/front/orcamentos; origin/integrar-crm; origin/main; um ramo de identidade visual cujo nome nominativo foi omitido por privacidade | git branch -a; a omissão não altera a contagem |
 
@@ -85,7 +85,7 @@ O primeiro indício de um módulo não foi tomado automaticamente como implement
 | Arquivo | Metadados, caminho e versão por projeto | prisma/schema.prisma:99 |
 | Orcamento | Nome, descrição e valor por projeto | prisma/schema.prisma:113 |
 | Total | 7 modelos; 2 migrations SQL | Extração Node de /^model / no schema; find prisma/migrations -name migration.sql |
-| Migrations | 20261020122001_init/migration.sql; 20261028021101_campos_extras_rdo_projeto/migration.sql | prisma/migrations; nomes reais dos arquivos |
+| Migrations | 20261020122001_init/migration.sql; 20261028021101_campos_extras_rdo_projeto/migration.sql | find prisma/migrations -name migration.sql |
 
 ### Endpoints e confronto com o contrato
 
@@ -111,7 +111,7 @@ Todas as rotas foram compostas com os prefixos de src/routes/index.js. A coluna 
 | GET | /api/projetos/:id/orcamentos | Sim | Implementado; coincide | src/routes/orcamentos.js:6; src/routes/orcamentos.js:8; docs/contrato-api.md:98 |
 | GET | /api/orcamentos | Sim | Implementado; coincide | src/routes/orcamentos.js:11; src/routes/orcamentos.js:12; docs/contrato-api.md:99 |
 | POST | /api/whatsapp/enviar-orcamento | Sim | NÃO IMPLEMENTADO como integração: retorna 501; contrato identifica a limitação | src/routes/whatsapp.js:6; src/routes/whatsapp.js:8; src/controllers/whatsappController.js:1; docs/contrato-api.md:117 |
-| GET | /uploads/<arquivo> | Não | Serviço estático público, fora da contagem de rotas funcionais | src/app.js:23; docs/contrato-api.md:8 |
+| GET | `/uploads/<arquivo>` | Não | Serviço estático público, fora da contagem de rotas funcionais | src/app.js:23; docs/contrato-api.md:8 |
 | Contagem | 18 declarações de rota; 17 funcionais e 1 indisponível | 4 públicas e 14 protegidas nas declarações | Não somar o serviço estático como operação de negócio | Contagem dos métodos nos arquivos acima; prefixos src/routes/index.js:15 |
 
 ### Telas e modo de operação
@@ -125,17 +125,17 @@ Todas as rotas foram compostas com os prefixos de src/routes/index.js. A coluna 
 | Orcamentos.jsx | /orcamentos | Criar/listar/abrir reais, link externo e cópia; itens, BDI, SINAPI e impressão somente mock | front-login/src/App.jsx:31; front-login/src/pages/Orcamentos.jsx:683; docs/contrato-api.md:127 |
 | Relatorios.jsx | /relatorios, fora do menu | Página existente; operações reais sem rotas no servidor; demonstração mock | front-login/src/App.jsx:32; front-login/src/components/Layout.jsx:14; front-login/src/services/relatoriosService.js:12 |
 | EmBreve.jsx | Não utilizado em App.jsx | Componente provisório, sem fluxo de dados próprio | front-login/src/pages/EmBreve.jsx:1; front-login/src/App.jsx:1 |
-| Contagem | 7 arquivos de página; 5 rotas autenticadas mais a entrada de acesso | 5 telas com funções reais principais; Relatórios não é entrega funcional | Listagem dos arquivos acima; App.jsx e serviços |
+| Contagem | 7 arquivos de página; 5 rotas autenticadas mais a entrada de acesso | 5 telas com funções reais principais; Relatórios não é entrega funcional | front-login/src/App.jsx:16; front-login/src/App.jsx:28; node: listagem de front-login/src/pages |
 
 ### Linhas de código e dependências
 
 | Recorte de arquivos rastreados | Arquivos | Linhas físicas | Fonte (arquivo:linha ou comando) |
 |---|---|---|---|
 | Back-end: src/**/*.js | 39 | 1385 | git ls-files -z na base 1dfef91; leitura Node, divisão por LF, sem contar entrada vazia final |
-| Front: front-login/**/*.{js,jsx,css,html} | 32 | 6948 | Mesmo procedimento; inclui configuração e entrada HTML |
-| Scripts: scripts/**/*.js | 11 | 2259 | Mesmo procedimento |
-| Soma desses recortes | 82 | 10592 | Soma das três linhas acima; inclui comentários e linhas vazias |
-| Exclusões | node_modules, arquivos não rastreados, lockfiles, manifests, documentação, imagens, schema e auxiliares fora dos recortes | Não equivalem a código de produção | Filtros explícitos da contagem; prisma/seed.js e teste-conexao.js não incluídos nos três recortes |
+| Front: front-login/**/*.{js,jsx,css,html} | 32 | 6948 | git ls-files -z; contagem Node do recorte front, incluindo configuração e entrada HTML |
+| Scripts: scripts/**/*.js | 11 | 2259 | git ls-files -z; contagem Node do recorte scripts |
+| Soma desses recortes | 82 | 10592 | Soma Node das contagens de git ls-files -z; inclui comentários e linhas vazias |
+| Exclusões | node_modules, arquivos não rastreados, lockfiles, manifests, documentação, imagens, schema e auxiliares fora dos recortes | Não equivalem a código de produção | git ls-files -z; filtros de contagem descritos; prisma/seed.js e teste-conexao.js fora dos três recortes |
 
 | Pacote | Categoria | Versão declarada | Fonte (arquivo:linha ou comando) |
 |---|---|---|---|
@@ -181,25 +181,25 @@ Não foi localizada a Tabela 07 da versão 3.0. Portanto, não foram inventados 
 | Requisito | Situação final | Evidência (arquivo:linha) | Fonte (arquivo:linha ou comando) |
 |---|---|---|---|
 | RF01 | [preencher: situação de RF01] | DiarioObra e Medicao citam esse código; diário tem fluxo real, medição não tem rota própria; enunciado completo ausente | prisma/schema.prisma:61; prisma/schema.prisma:82; src/routes/index.js:15 |
-| RF02 | [preencher: situação de RF02] | Enunciado não encontrado | Busca dos códigos no Markdown rastreado e ausência da Tabela 07 |
-| RF03 | [preencher: situação de RF03] | Enunciado não encontrado | Mesmo levantamento documental |
+| RF02 | [preencher: situação de RF02] | Enunciado não encontrado | Busca Node por códigos no Markdown de git ls-files -z; enunciado não localizado |
+| RF03 | [preencher: situação de RF03] | Enunciado não encontrado | Busca Node por códigos no Markdown de git ls-files -z; enunciado não localizado |
 | RF04 | [preencher: situação de RF04] | Comentário associa arquivos/versionamento; servidor implementado, sem tela geral de versões; alcance original ausente | prisma/schema.prisma:98; src/routes/arquivos.js:9; docs/validacao/roteiro-sessao.md:103 |
 | RF05 | [preencher: situação de RF05] | Comentário associa orçamento/SINAPI; orçamento básico real, integração SINAPI ausente; critério original ausente | prisma/schema.prisma:112; docs/contrato-api.md:127 |
-| RF06 | [preencher: situação de RF06] | Enunciado não encontrado | Mesmo levantamento documental |
-| RF07 | [preencher: situação de RF07] | Enunciado não encontrado | Mesmo levantamento documental |
-| RF08 | [preencher: situação de RF08] | Enunciado não encontrado | Mesmo levantamento documental |
-| RN01 | [preencher: situação de RN01] | Enunciado não encontrado | Mesmo levantamento documental |
-| RN02 | [preencher: situação de RN02] | Enunciado não encontrado | Mesmo levantamento documental |
-| RN03 | [preencher: situação de RN03] | Enunciado não encontrado | Mesmo levantamento documental |
+| RF06 | [preencher: situação de RF06] | Enunciado não encontrado | Busca Node por códigos no Markdown de git ls-files -z; enunciado não localizado |
+| RF07 | [preencher: situação de RF07] | Enunciado não encontrado | Busca Node por códigos no Markdown de git ls-files -z; enunciado não localizado |
+| RF08 | [preencher: situação de RF08] | Enunciado não encontrado | Busca Node por códigos no Markdown de git ls-files -z; enunciado não localizado |
+| RN01 | [preencher: situação de RN01] | Enunciado não encontrado | Busca Node por códigos no Markdown de git ls-files -z; enunciado não localizado |
+| RN02 | [preencher: situação de RN02] | Enunciado não encontrado | Busca Node por códigos no Markdown de git ls-files -z; enunciado não localizado |
+| RN03 | [preencher: situação de RN03] | Enunciado não encontrado | Busca Node por códigos no Markdown de git ls-files -z; enunciado não localizado |
 | RN04 | IMPLEMENTADO no enunciado local de versionamento; confirmar equivalência à versão anterior | Nome repetido no projeto incrementa versão em transação com serialização por projeto | docs/contrato-api.md:70; src/services/arquivosService.js:60 |
-| RN05 | [preencher: situação de RN05] | Enunciado não encontrado | Mesmo levantamento documental |
-| RNF01 | [preencher: situação de RNF01] | Enunciado não encontrado | Mesmo levantamento documental |
-| RNF02 | [preencher: situação de RNF02] | Enunciado não encontrado | Mesmo levantamento documental |
-| RNF03 | [preencher: situação de RNF03] | Enunciado não encontrado | Mesmo levantamento documental |
-| RNF04 | [preencher: situação de RNF04] | Enunciado não encontrado | Mesmo levantamento documental |
-| RNF05 | [preencher: situação de RNF05] | Enunciado não encontrado | Mesmo levantamento documental |
-| RNF06 | [preencher: situação de RNF06] | Enunciado não encontrado | Mesmo levantamento documental |
-| RNF07 | [preencher: situação de RNF07] | Enunciado não encontrado | Mesmo levantamento documental |
+| RN05 | [preencher: situação de RN05] | Enunciado não encontrado | Busca Node por códigos no Markdown de git ls-files -z; enunciado não localizado |
+| RNF01 | [preencher: situação de RNF01] | Enunciado não encontrado | Busca Node por códigos no Markdown de git ls-files -z; enunciado não localizado |
+| RNF02 | [preencher: situação de RNF02] | Enunciado não encontrado | Busca Node por códigos no Markdown de git ls-files -z; enunciado não localizado |
+| RNF03 | [preencher: situação de RNF03] | Enunciado não encontrado | Busca Node por códigos no Markdown de git ls-files -z; enunciado não localizado |
+| RNF04 | [preencher: situação de RNF04] | Enunciado não encontrado | Busca Node por códigos no Markdown de git ls-files -z; enunciado não localizado |
+| RNF05 | [preencher: situação de RNF05] | Enunciado não encontrado | Busca Node por códigos no Markdown de git ls-files -z; enunciado não localizado |
+| RNF06 | [preencher: situação de RNF06] | Enunciado não encontrado | Busca Node por códigos no Markdown de git ls-files -z; enunciado não localizado |
+| RNF07 | [preencher: situação de RNF07] | Enunciado não encontrado | Busca Node por códigos no Markdown de git ls-files -z; enunciado não localizado |
 
 | Mudança posterior ao corte técnico de 07/11/2026 | Situação atual comprovada | Comparação com a versão 3.0 | Fonte (arquivo:linha ou comando) |
 |---|---|---|---|
@@ -218,8 +218,6 @@ Não foi localizada a Tabela 07 da versão 3.0. Portanto, não foram inventados 
 | Formato realizado | [preencher: formato realizado]; roteiro prático e alternativa de opinião remota sobre vídeo foram planejados, sem registro de qual ocorreu | docs/validacao/roteiro-sessao.md:3; docs/validacao/plano-b-remoto.md:1 |
 | Data | Planejada para 18/11/2026; [preencher: data efetiva] | docs/validacao/roteiro-sessao.md:1 |
 | Participantes | [preencher: número de participantes]; não inferir da quantidade de linhas dos exemplos | docs/validacao/resultados.md:21; docs/validacao/resultados.md:38 |
-| Formato da validação | [preencher: formato efetivo da validação]; há roteiro prático e alternativa remota planejados, sem registro que comprove qual foi aplicada | docs/validacao/roteiro-sessao.md:3; docs/validacao/plano-b-remoto.md:1 |
-| Data da validação | 18/11/2026 foi a data planejada; [preencher: data efetiva da validação] | docs/validacao/roteiro-sessao.md:1; docs/validacao/roteiro-sessao.md:3 |
 | Duração | Até 30 minutos planejados; duração observada não registrada | docs/validacao/roteiro-sessao.md:3 |
 | T1 | Localizar obra, limite planejado de 3 minutos; [preencher: conclusão e tempo de T1] | docs/validacao/roteiro-sessao.md:20; ficha vazia em :94 |
 | T2 | Atualizar situação, limite de 4 minutos; [preencher: conclusão e tempo de T2] | docs/validacao/roteiro-sessao.md:21; ficha vazia em :95 |
@@ -228,8 +226,8 @@ Não foi localizada a Tabela 07 da versão 3.0. Portanto, não foram inventados 
 | T5 | Preparar e copiar mensagem, limite de 4 minutos; [preencher: conclusão e tempo de T5] | docs/validacao/roteiro-sessao.md:24; ficha vazia em :98 |
 | Instrumento | 3 perguntas de perfil, 8 afirmações, 1 recomendação e 4 abertas, total de 16; escala de 1 a 5 e recomendação de 0 a 10 | docs/validacao/questionario.md:11; :25; :27; docs/validacao/resultados.md:18; :20; :21 |
 | Escalas respondidas e recomendação | [preencher: respostas reais das escalas e recomendação]; valores do guia são fictícios e não foram transcritos como achados | docs/validacao/resultados.md:29; :38; :40 |
-| Pontos fortes | [preencher: pontos fortes observados] | Ausência de registro real em docs/validacao/resultados.md |
-| Problemas e pedidos | [preencher: problemas e pedidos observados] | Mesmo documento; docs/validacao/melhorias.md não encontrado |
+| Pontos fortes | [preencher: pontos fortes observados] | docs/validacao/resultados.md:1; docs/validacao/resultados.md:29 |
+| Problemas e pedidos | [preencher: problemas e pedidos observados] | docs/validacao/resultados.md:29; node: fs.existsSync de docs/validacao/melhorias.md retornou false |
 | Limitações da evidência | Kit, roteiro, questionário, consentimento, modelos de observação e exemplos existem; preenchimento e sessão não estão comprovados. Não há base para porcentagens, médias reais ou citações do parceiro. | docs/validacao/roteiro-sessao.md:88; docs/validacao/questionario.md:3; docs/melhorias-implementadas.md:7 |
 
 ## 6. Melhorias e sua origem
@@ -246,7 +244,7 @@ Não foi localizada a Tabela 07 da versão 3.0. Portanto, não foram inventados 
 | Registro de congelamento | Documental, sem mudança funcional | 32d721a, 19/11/2026 | docs/congelamento.md; docs/melhorias-implementadas.md | docs/melhorias-implementadas.md:13; git show --stat 32d721a |
 | Gerador de legendas | Estrutural, material de demonstração | e0323e3, 26/11/2026 | scripts/video-legendas.js; docs/video/legendas.srt; package.json | git show --stat e0323e3 |
 | Montador do manual | Estrutural, documentação de uso | b379a4f, 26/11/2026 | scripts/manual-montar.js; package.json; .gitignore | git show --stat b379a4f |
-| Alterações feat/fix após a data planejada da validação | Apenas os geradores de legendas e manual no histórico auditado; nenhuma correção funcional atribuível à avaliação | e0323e3 e b379a4f | Arquivos das duas linhas anteriores | git log 1dfef91 --since=2026-11-19 --format='%h %cI %s' --grep='^feat\|^fix'; data de sessão é planejada, não comprovada |
+| Alterações feat/fix após a data planejada da validação | Apenas os geradores de legendas e manual no histórico auditado; nenhuma correção funcional atribuível à avaliação | e0323e3 e b379a4f | Arquivos das duas linhas anteriores | git log 1dfef91 --since=2026-11-19 --format='%h %cI %s' --grep=^feat --grep=^fix; data de sessão é planejada, não comprovada |
 | Melhorias originadas de respostas reais | Nenhuma documentada; não equivale a afirmar que nenhuma necessidade existiu | Não aplicável | Lista priorizada ausente | docs/melhorias-implementadas.md:7; :13; :17 |
 
 ## 7. UX
@@ -254,9 +252,9 @@ Não foi localizada a Tabela 07 da versão 3.0. Portanto, não foram inventados 
 | Aspecto solicitado | Resultado verificável | Fonte (arquivo:linha ou comando) |
 |---|---|---|
 | Documento formal | Não encontrado | fs.existsSync('docs/ux/auditoria-ui-ux.md') retornou false |
-| Pontos fortes da auditoria | [preencher: pontos fortes da auditoria de UX] | Documento ausente; não usar qualidades presumidas como resultado de auditoria |
-| Quantidade por gravidade | [preencher: achados de UX por gravidade] | Mesmo levantamento; quantidade desconhecida, não zero |
-| Correções rastreáveis de UX | [preencher: correções associadas aos achados de UX] | Não há IDs/achados para vincular aos commits existentes |
+| Pontos fortes da auditoria | [preencher: pontos fortes da auditoria de UX] | node: fs.existsSync('docs/ux/auditoria-ui-ux.md') retornou false |
+| Quantidade por gravidade | [preencher: achados de UX por gravidade] | node: fs.existsSync('docs/ux/auditoria-ui-ux.md') retornou false; quantidade desconhecida |
+| Correções rastreáveis de UX | [preencher: correções associadas aos achados de UX] | node: fs.existsSync('docs/ux/auditoria-ui-ux.md') retornou false; sem IDs de achados |
 
 ## 8. Limitações e pendências consolidadas
 
@@ -295,7 +293,7 @@ Não foi localizada a Tabela 07 da versão 3.0. Portanto, não foram inventados 
 
 | Regra | Aplicação nesta entrega | Fonte (arquivo:linha ou comando) |
 |---|---|---|
-| Evidência funcional | Leitura de código e contrato, separada de execução e aceite | Tabelas de inventário e testes acima |
+| Evidência funcional | Leitura de código e contrato, separada de execução e aceite | src/routes/index.js:15; scripts/check.js:18; docs/congelamento.md:16 |
 | Evidência de validação | Somente dados reais processados poderiam sustentar resultados e citações do parceiro; exemplos não foram usados | docs/validacao/resultados.md:29; docs/melhorias-implementadas.md:7 |
 | Figuras novas | Figura 16 prevista para projeto/cliente; Figura 17 para diário com fotos; Figura 18 para orçamento/mensagem; são capturas pendentes, não provas já produzidas para estas seções | Fluxos implementados em Projetos.jsx:147, Diario.jsx:330 e Orcamentos.jsx:683; convenção editorial recebida no pedido |
-| Tabelas novas | Tabela 11: linha do tempo; Tabela 12: evolução em números; Tabela 13: situação das evidências de validação; Tabela 14: melhorias e origem; Tabela 15: dificuldades e soluções; Tabela 16: entregáveis e pendências | Organização editorial das seções solicitadas, com dados exclusivamente das tabelas deste levantamento |
+| Tabelas novas | Tabela 11: linha do tempo; Tabela 12: evolução em números; Tabela 13: situação das evidências de validação; Tabela 14: melhorias e origem; Tabela 15: dificuldades e soluções; Tabela 16: entregáveis e pendências | docs/documento-final/secoes-26-31.md:7; :28; :56; :114; :136; :153; títulos editoriais baseados neste levantamento |
