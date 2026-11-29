@@ -18,7 +18,7 @@ Tudo fica em `src/services/authService.js`:
 - `buildLoginBody` — nomes dos campos enviados (padrão `email` e `senha`)
 - `extractToken` — onde vem o token na resposta (padrão `data.token`)
 
-Se o back-end estiver em outra porta ou bloquear o front por CORS, habilite o pacote `cors` no Express.
+Se o back-end estiver em outra porta, ajuste `VITE_API_URL` e reinicie o Vite. O Express já habilita CORS; para mudar a origem permitida, ajuste `CORS_ORIGIN` no ambiente da API e reinicie-a.
 
 ## Estrutura
 
