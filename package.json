@@ -21,7 +21,8 @@
     "validacao:check": "node scripts/validacao-check.js",
     "video:legendas": "node scripts/video-legendas.js",
     "video:check": "node scripts/video-check.js",
-    "manual:montar": "node scripts/manual-montar.js"
+    "manual:montar": "node scripts/manual-montar.js",
+    "entrega:check": "node scripts/entrega-check.js"
   },
   "keywords": [],
   "author": "",

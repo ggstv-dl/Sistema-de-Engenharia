@@ -136,6 +136,7 @@ Na raiz, os nomes e comandos abaixo vêm de `package.json`:
 | `video:legendas` | `node scripts/video-legendas.js` |
 | `video:check` | `node scripts/video-check.js` |
 | `manual:montar` | `node scripts/manual-montar.js` |
+| `entrega:check` | `node scripts/entrega-check.js` |
 
 
 No front, use `npm --prefix front-login run <nome>`; definições de `front-login/package.json`:
@@ -228,6 +229,8 @@ Não há suíte unitária. Registros de execução e impedimentos anteriores est
 
 **Ambiente publicado:** [preencher: endereço, ou escrever 'não publicado; demonstração executada localmente'].
 A amostra PDF do Postman é um arquivo de teste; não substitui o Documento Técnico ou o manual.
+
+Roteiro de fechamento e critérios do verificador: [docs/entrega.md](docs/entrega.md).
 
 ## 10. Limitações conhecidas
 
