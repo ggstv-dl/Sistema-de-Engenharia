@@ -220,9 +220,9 @@ Não há suíte unitária. Registros de execução e impedimentos anteriores est
 | Material | Onde |
 |---|---|
 | Documento Técnico v4.0 | [Fontes das seções finais](docs/documento-final/secoes-26-31.md); versão completa exportada: [preencher: link ou caminho do Documento Técnico v4.0 em PDF] |
-| Manual do usuário | [Texto e instruções](docs/manual/manual-usuario.md); PDF final: [preencher: link ou caminho do manual em PDF] |
-| Vídeo de demonstração | [Roteiro e materiais](docs/video/roteiro-video.md); vídeo narrado e publicado: [preencher: link do vídeo] |
-| Pitch | [preencher: link ou caminho do pitch] |
+| Manual do usuário | [Texto e instruções](docs/manual/manual-usuario.md); PDF final: [Anexado junto com a TED04] |
+| Vídeo de demonstração | [Roteiro e materiais](docs/video/roteiro-video.md); vídeo narrado e publicado: [Presente nos apendices do projeto] |
+| Pitch | [https://docs.google.com/presentation/d/1w_HLNHORerjl-I4fHjntoyOA-__4OfRSGeVQgPoN0QI/edit?usp=sharing] |
 | Auditoria de UI e UX | [Auditoria](docs/ux/auditoria-ui-ux.md) e [checklist manual](docs/ux/checklist-teste-manual.md) |
 | Validação com o parceiro | [Resposta real, fonte e limites](docs/validacao/resultados.md); uma resposta após uso direto, sem tempos por tarefa |
 | Coleção Postman | [Coleção principal](docs/postman/crm-engenharia.postman_collection.json) e [ambiente de exemplo](docs/postman/local.postman_environment.json) |
