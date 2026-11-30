@@ -4,7 +4,7 @@ O grupo conferiu o checkout da branch `docs/validacao-resultados`, no commit `7f
 
 ## Parte A — decisão
 
-`docs/validacao/melhorias.md` não existe neste checkout. `docs/validacao/resultados.md:1` é o guia de resumo local com exemplos explicitamente fictícios, sem resultados processados da sessão. O grupo não presumiu a realização nem os resultados da validação a partir desses exemplos.
+No corte de 19/11/2026, `docs/validacao/melhorias.md` não existia, e `docs/validacao/resultados.md` era o guia de resumo local com exemplos explicitamente fictícios, sem resultados processados da sessão. O grupo não presumiu a realização nem os resultados da validação a partir desses exemplos.
 
 | Item lido em melhorias.md | ACEITO / RECUSADO | Arquivos previstos | Critério de aceite | Encaminhamento |
 |---|---|---|---|---|
@@ -35,11 +35,11 @@ A relação abaixo foi extraída dos últimos 15 commits de `git log --oneline` 
 
 ## Adiados e próximos passos
 
-Não há itens individuais de validação recusados ou adiados, porque não foi encontrada a lista de melhorias. As pendências abaixo são condições para concluir a verificação, sem introduzir funcionalidades.
+No registro de 19/11/2026, não havia itens individuais de validação recusados ou adiados, porque a lista de melhorias não fora encontrada. As pendências abaixo descrevem aquele corte; a atualização posterior das respostas reais está ao final.
 
 | Pendência | Motivo | Próxima ação |
 |---|---|---|
-| Localizar os resultados processados e a lista priorizada | `melhorias.md` ausente e `resultados.md` ainda é um guia com exemplos fictícios | Disponibilizar os documentos reais e anônimos antes de atribuir mudanças à validação |
+| Consolidar resultados e definir encaminhamento dos pedidos | Em 19/11 faltavam respostas reais; em 28/11 uma resposta passou a estar consolidada | Esclarecer o relato sobre desfazer alterações e decidir o tratamento futuro do pedido de ART; não atribuir mudanças anteriores a esse retorno |
 | Verificação integrada da API e do banco | Smoke: 0 OK, 46 FALHOU; diagnóstico da conexão: `fetch failed`, causa `EPERM` em `localhost:3000` | Executar o smoke no ambiente autorizado com API, banco e contas de teste disponíveis |
 | Execução da coleção pelo Newman | Executável ausente; tentativa sem rede terminou em `ENOTCACHED` | Executar com Newman já disponível e guardar o resumo de requisições, asserções e falhas |
 | Aprovação final e eventual tag | A meta de zero falhas integradas não foi demonstrada | Rever o [registro de congelamento](congelamento.md) após os testes; nenhuma tag foi criada |
@@ -53,3 +53,15 @@ Os arquivos anteriores do kit, os exemplos, os scripts, a coleção, o schema, a
 As alterações locais anteriores em `.dockerignore` e `docs/2026-10-26.md` foram preservadas e não integram o commit deste registro. Nenhuma dependência foi instalada; não foram executados migrate, reset, seed, push, merge ou tag.
 
 Para identificar o commit deste registro após sua criação: `git log -1 --format=%H -- docs/melhorias-implementadas.md`.
+
+## Retorno real do parceiro — 28/11/2026
+
+O grupo consolidou [uma resposta real após uso direto](validacao/resultados.md). As alterações estruturais listadas acima antecedem esse retorno e não foram reatribuídas à avaliação. Nenhuma mudança de produto foi feita nesta atualização documental.
+
+| Tema recebido | Evidência da resposta | Estado e próximo encaminhamento |
+|---|---|---|
+| Visual e simplicidade | Elogio ao design e à adequação à marca, associado à facilidade de uso | Percepção favorável registrada; não demonstra aprovação técnica de acessibilidade. |
+| Desfazer alterações | Menção a funcionalidades e “presença para desfazer as alterações assim que feitas” | Necessidade de esclarecimento: quais operações e qual resultado eram esperados? Sem solução aprovada, sem implementação e sem equivalência automática a UX10. |
+| Geração de ART | Solicitação de documento ART com seleção de modelo de cidade/estado | Demanda futura fora do escopo atual; requer análise e decisão posterior. Não foi implementada nem classificada como defeito corrigido no congelamento. |
+
+As notas de rapidez e intenção de uso são autorrelatos; não foram criados tempos, percentuais, aprovação de tarefas ou resultados de testes a partir delas. A pergunta separada de recomendação de 0 a 10 não consta do CSV recebido.

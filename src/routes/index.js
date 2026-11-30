@@ -23,5 +23,8 @@ router.use('/api/projetos', arquivos);
 router.use('/api/projetos', orcamentos.porProjeto);
 router.use('/api/orcamentos', orcamentos.geral);
 router.use('/api/whatsapp', whatsapp);
+router.use('/api/arts', require('./arts'));
+router.use('/api/sinapi', require('./sinapi'));
+router.use('/api/relatorios', require('./relatorios'));
 
 module.exports = router;

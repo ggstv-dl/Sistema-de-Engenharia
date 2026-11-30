@@ -9,10 +9,10 @@
 | Integridade inicial | 142 arquivos rastreados; alterações locais preexistentes em .dockerignore e docs/2026-10-26.md, excluídas desta entrega. | git ls-files -z; git status --short; hashes dos arquivos anteriores |
 | Histórico disponível | Repositório não raso. Foi lido o histórico completo de todas as referências locais; isso não verifica o estado atual do serviço remoto. | git rev-parse --is-shallow-repository; git log --all --reverse --format='%h %ad %s' --date=short |
 | Documento anterior | Versão 3.0, seção 16 e Tabela 07 da seção 18: não encontrados nos arquivos atuais de docs/ ou README. A busca textual dos códigos encontrou apenas RN04 no contrato; comentários do schema também indicam RF01, RF04 e RF05, sem seus critérios completos. | find docs -type f; busca Node em Markdown rastreado por v3.0, versão 3.0, Tabela 07, RF, RN e RNF; prisma/schema.prisma:61; docs/contrato-api.md:70 |
-| Continuidade editorial | Versão 4.0, seções 26–31, última Figura 15 e Tabela 10 foram convenções recebidas no pedido, NÃO VERIFICADAS no documento anterior. Devem ser confirmadas antes de inserir no Word. | docs/documento-final/secoes-26-31.md:161; convenção editorial do pedido, sem confirmação do documento anterior |
-| Resultados de validação | resultados.md existe como guia e contém exemplos declaradamente fictícios; não contém respostas reais processadas. | docs/validacao/resultados.md:1; docs/validacao/resultados.md:29; docs/melhorias-implementadas.md:7 |
+| Continuidade editorial | Versão 4.0, seções 26–31, última Figura 15 e Tabela 10 foram convenções recebidas no pedido, NÃO VERIFICADAS no documento anterior. Devem ser confirmadas antes de inserir no Word. | docs/documento-final/secoes-26-31.md:163; convenção editorial do pedido, sem confirmação do documento anterior |
+| Resultados de validação | Atualização em 28/11/2026: uma resposta real consolidada, após uso direto confirmado pela equipe; exemplos fictícios continuam separados. | docs/validacao/resultados.md; CSV privado identificado por SHA-256 no resumo |
 | Lista priorizada de melhorias | docs/validacao/melhorias.md: não encontrado. | Node fs.existsSync; docs/congelamento.md:12 |
-| Auditoria formal de UX | docs/ux/auditoria-ui-ux.md: não encontrado. Não há base para contar gravidades ou correções dessa auditoria. | Node fs.existsSync; find docs -type f |
+| Auditoria formal de UX | Atualização em 28/11/2026: auditoria estática disponível, 17 achados; nenhuma correção de produto executada pela auditoria. | docs/ux/auditoria-ui-ux.md; commit 41c7c5c |
 | Materiais efetivamente lidos | README, contrato, demo, congelamento, melhorias implementadas, roteiro e questionário de validação, materiais de vídeo e manual, schema, páginas, serviços e rotas. Dados pessoais e credenciais não foram transcritos. | Arquivos citados nas tabelas seguintes; git log --all |
 
 ## 1. Evolução pelo Git
@@ -119,7 +119,7 @@ Todas as rotas foram compostas com os prefixos de src/routes/index.js. A coluna 
 | Arquivo em front-login/src/pages | Rota/entrada | Situação do modo real e do mock | Fonte (arquivo:linha ou comando) |
 |---|---|---|---|
 | Login.jsx | Entrada quando não autenticado; sem rota /login própria | Cadastro e entrada reais; alternativa mock configurável | front-login/src/App.jsx:16; front-login/src/services/authService.js:8 |
-| Dashboard.jsx | / | Consulta real; mock alternativo; eficiência e progresso incompletos | front-login/src/App.jsx:28; front-login/src/services/dashboardService.js:53; src/services/dashboardService.js:99 |
+| Dashboard.jsx | / | Consulta real; mock alternativo; eficiência e progresso incompletos | front-login/src/App.jsx:28; front-login/src/services/dashboardService.js:53; src/services/dashboardService.js:81 |
 | Projetos.jsx | /projetos | Listar, criar e editar reais, com cliente existente ou novo; mock alternativo | front-login/src/App.jsx:29; front-login/src/pages/Projetos.jsx:147; front-login/src/services/projetosService.js:96 |
 | Diario.jsx | /diario | Registro, upload de fotos e consulta reais; mock alternativo | front-login/src/App.jsx:30; front-login/src/services/diarioService.js:154; front-login/src/services/diarioService.js:168 |
 | Orcamentos.jsx | /orcamentos | Criar/listar/abrir reais, link externo e cópia; itens, BDI, SINAPI e impressão somente mock | front-login/src/App.jsx:31; front-login/src/pages/Orcamentos.jsx:683; docs/contrato-api.md:127 |
@@ -211,24 +211,24 @@ Não foi localizada a Tabela 07 da versão 3.0. Portanto, não foram inventados 
 
 ## 5. Validação junto ao parceiro
 
-**VALIDAÇÃO NÃO DOCUMENTADA NO REPOSITÓRIO** quanto à realização e aos resultados reais. O parceiro será referido apenas como engenheiro autônomo, parceiro do projeto. Nenhum comentário dos exemplos fictícios foi atribuído a ele.
+**Atualização documental em 28/11/2026:** o grupo recebeu uma resposta real do engenheiro civil parceiro, com uso direto confirmado pela equipe. O CSV original permaneceu privado; a consolidação anônima está em [resultados.md](../validacao/resultados.md). As contagens técnicas das seções anteriores continuam vinculadas ao corte original, sem nova execução do sistema.
 
-| Campo | Evidência disponível e lacuna | Fonte (arquivo:linha ou comando) |
+| Campo | Evidência disponível e lacuna | Fonte |
 |---|---|---|
-| Formato realizado | [preencher: formato realizado]; roteiro prático e alternativa de opinião remota sobre vídeo foram planejados, sem registro de qual ocorreu | docs/validacao/roteiro-sessao.md:3; docs/validacao/plano-b-remoto.md:1 |
-| Data | Planejada para 18/11/2026; [preencher: data efetiva] | docs/validacao/roteiro-sessao.md:1 |
-| Participantes | [preencher: número de participantes]; não inferir da quantidade de linhas dos exemplos | docs/validacao/resultados.md:21; docs/validacao/resultados.md:38 |
-| Duração | Até 30 minutos planejados; duração observada não registrada | docs/validacao/roteiro-sessao.md:3 |
-| T1 | Localizar obra, limite planejado de 3 minutos; [preencher: conclusão e tempo de T1] | docs/validacao/roteiro-sessao.md:20; ficha vazia em :94 |
-| T2 | Atualizar situação, limite de 4 minutos; [preencher: conclusão e tempo de T2] | docs/validacao/roteiro-sessao.md:21; ficha vazia em :95 |
-| T3 | Registrar visita com duas fotos, limite de 4 minutos; [preencher: conclusão e tempo de T3] | docs/validacao/roteiro-sessao.md:22; ficha vazia em :96 |
-| T4 | Criar orçamento, limite de 4 minutos; [preencher: conclusão e tempo de T4] | docs/validacao/roteiro-sessao.md:23; ficha vazia em :97 |
-| T5 | Preparar e copiar mensagem, limite de 4 minutos; [preencher: conclusão e tempo de T5] | docs/validacao/roteiro-sessao.md:24; ficha vazia em :98 |
-| Instrumento | 3 perguntas de perfil, 8 afirmações, 1 recomendação e 4 abertas, total de 16; escala de 1 a 5 e recomendação de 0 a 10 | docs/validacao/questionario.md:11; :25; :27; docs/validacao/resultados.md:18; :20; :21 |
-| Escalas respondidas e recomendação | [preencher: respostas reais das escalas e recomendação]; valores do guia são fictícios e não foram transcritos como achados | docs/validacao/resultados.md:29; :38; :40 |
-| Pontos fortes | [preencher: pontos fortes observados] | docs/validacao/resultados.md:1; docs/validacao/resultados.md:29 |
-| Problemas e pedidos | [preencher: problemas e pedidos observados] | docs/validacao/resultados.md:29; node: fs.existsSync de docs/validacao/melhorias.md retornou false |
-| Limitações da evidência | Kit, roteiro, questionário, consentimento, modelos de observação e exemplos existem; preenchimento e sessão não estão comprovados. Não há base para porcentagens, médias reais ou citações do parceiro. | docs/validacao/roteiro-sessao.md:88; docs/validacao/questionario.md:3; docs/melhorias-implementadas.md:7 |
+| Formato realizado | Uso direto do sistema antes do questionário, confirmado pela equipe; acompanhamento presencial/remoto não informado | Informação da equipe nesta atualização; docs/validacao/resultados.md |
+| Data | Preenchimento registrado em 28/11/2026; data do teste não informada. 18/11/2026 era apenas previsão | CSV privado, carimbo de data; docs/validacao/roteiro-sessao.md:1 |
+| Participação recebida | 1 resposta atribuída pela equipe ao parceiro; sem generalização para outros profissionais | Conferência dos registros do CSV; docs/validacao/resultados.md |
+| Perfil | Menos de 1 ano na construção civil; controle por planilha; uso de celular na obra | Três perguntas de perfil do CSV; docs/validacao/resultados.md |
+| Duração | Até 30 minutos planejados; duração observada não informada | docs/validacao/roteiro-sessao.md:3 |
+| T1–T5 | Sem ficha real de conclusão, ajuda ou tempo por tarefa; não inferir sucesso ou falha a partir das notas | docs/validacao/roteiro-sessao.md; docs/validacao/resultados.md |
+| Instrumento recebido | 15 perguntas e horário: 3 perfis, 8 afirmações de 1 a 5, 4 abertas. R1 de 0 a 10 não consta da exportação | Cabeçalho do CSV; diferenças em docs/validacao/resultados.md |
+| Notas individuais, na ordem das afirmações | 4 / 5 / 4 / 4 / 4 / 4 / 5 / 4; oito válidas, seis notas 4 e duas notas 5 | Único registro de respostas; docs/validacao/resultados.md |
+| Recomendação | Nota 4 na afirmação de 1 a 5; sem resposta/coluna da pergunta separada 0–10, sem conversão entre escalas | CSV; docs/validacao/questionario.md |
+| Pontos fortes relatados | Visual, simplicidade do design e adequação à marca, associados à facilidade de uso | Primeira resposta aberta; docs/validacao/resultados.md |
+| Dificuldade relatada | Menção a funcionalidades e desfazer alterações; redação ambígua, operações e comportamento a esclarecer | Segunda resposta aberta; docs/validacao/resultados.md |
+| Pedido futuro | Geração de ART com seleção de modelo da cidade/estado; não implementada nem aprovada como escopo | Terceira resposta aberta; docs/validacao/resultados.md |
+| Comentário livre | Vazio; mantido sem atribuição de resposta | Quarta aberta do CSV |
+| Limitações da evidência | Opinião de um parceiro após uso direto; sem medida objetiva de rapidez, adoção, tarefas, acessibilidade ou homologação integral | docs/validacao/resultados.md; docs/ux/checklist-teste-manual.md |
 
 ## 6. Melhorias e sua origem
 
@@ -245,16 +245,17 @@ Não foi localizada a Tabela 07 da versão 3.0. Portanto, não foram inventados 
 | Gerador de legendas | Estrutural, material de demonstração | e0323e3, 26/11/2026 | scripts/video-legendas.js; docs/video/legendas.srt; package.json | git show --stat e0323e3 |
 | Montador do manual | Estrutural, documentação de uso | b379a4f, 26/11/2026 | scripts/manual-montar.js; package.json; .gitignore | git show --stat b379a4f |
 | Alterações feat/fix após a data planejada da validação | Apenas os geradores de legendas e manual no histórico auditado; nenhuma correção funcional atribuível à avaliação | e0323e3 e b379a4f | Arquivos das duas linhas anteriores | git log 1dfef91 --since=2026-11-19 --format='%h %cI %s' --grep=^feat --grep=^fix; data de sessão é planejada, não comprovada |
-| Melhorias originadas de respostas reais | Nenhuma documentada; não equivale a afirmar que nenhuma necessidade existiu | Não aplicável | Lista priorizada ausente | docs/melhorias-implementadas.md:7; :13; :17 |
+| Retorno real de 28/11/2026 | Necessidades documentadas; nenhuma mudança de produto implementada nesta atualização | Sem novo commit de implementação | Pedidos sobre desfazer alterações e ART em resultados.md | docs/validacao/resultados.md; docs/melhorias-implementadas.md |
 
 ## 7. UX
 
-| Aspecto solicitado | Resultado verificável | Fonte (arquivo:linha ou comando) |
+| Aspecto solicitado | Resultado verificável | Fonte |
 |---|---|---|
-| Documento formal | Não encontrado | fs.existsSync('docs/ux/auditoria-ui-ux.md') retornou false |
-| Pontos fortes da auditoria | [preencher: pontos fortes da auditoria de UX] | node: fs.existsSync('docs/ux/auditoria-ui-ux.md') retornou false |
-| Quantidade por gravidade | [preencher: achados de UX por gravidade] | node: fs.existsSync('docs/ux/auditoria-ui-ux.md') retornou false; quantidade desconhecida |
-| Correções rastreáveis de UX | [preencher: correções associadas aos achados de UX] | node: fs.existsSync('docs/ux/auditoria-ui-ux.md') retornou false; sem IDs de achados |
+| Documento formal | Auditoria estática em 28/11/2026, com complemento posterior do retorno do parceiro | docs/ux/auditoria-ui-ux.md; commit inicial 41c7c5c |
+| Pontos fortes da auditoria | Controles nativos, rótulos, validações, recuperação de erros e alto contraste persistente; percepção favorável de visual e simplicidade registrada separadamente | docs/ux/auditoria-ui-ux.md; docs/validacao/resultados.md |
+| Quantidade por gravidade | 17 achados de código: 3 Alta, 9 Média, 5 Baixa. Não são 17 falhas presenciadas pelo participante | docs/ux/auditoria-ui-ux.md, seção 4 |
+| Correções rastreáveis de UX | 8 prioridades propostas; nenhuma implementada pela auditoria ou pela consolidação do questionário | docs/ux/auditoria-ui-ux.md, seção 6 |
+| Relação com o retorno | Menção a desfazer alterações exige esclarecer a operação; não confirma sozinha UX10. ART é pedido novo, não defeito já corrigido | docs/validacao/resultados.md |
 
 ## 8. Limitações e pendências consolidadas
 
@@ -268,13 +269,13 @@ Não foi localizada a Tabela 07 da versão 3.0. Portanto, não foram inventados 
 | Testes | Sem suíte unitária versionada; sintaxe e build não substituem testes integrados | docs/demo.md:132; docs/congelamento.md:54 |
 | Arquivos recebidos | Acesso público por endereço aleatório; conhecer o caminho permite download; no Compose atual não há volume de uploads | README.md:34; README.md:153; src/app.js:23 |
 | Sessão | Credencial mantida em localStorage, acessível a JavaScript; limitação reconhecida | docs/demo.md:134; front-login/src/services/authService.js:31 |
-| Painel | Eficiência e progresso sem cálculo; indicador de diários é total de registros, não aprovação | README.md:140; src/services/dashboardService.js:99 |
+| Painel | Eficiência e progresso sem cálculo; indicador de diários é total de registros, não aprovação | README.md:140; src/services/dashboardService.js:81 |
 | Orçamento detalhado | Edição, exclusão, itens, BDI, validade e estado de envio ausentes no fluxo real | docs/contrato-api.md:127; docs/demo.md:136 |
 | Upload abandonado | Não há remoção de uploads já concluídos quando se abandona o formulário | docs/demo.md:137 |
 | Clientes | Cadastro global, sem proprietário individual por engenheiro | README.md:151; prisma/schema.prisma:29 |
 | Documentos e medições | Sem tela geral de versões nem operação própria de medições nas rotas atuais | docs/validacao/roteiro-sessao.md:103; src/routes/index.js:15 |
 | Recuperação e exclusão | Recuperação de acesso e exclusão de projeto ausentes | docs/manual/auditoria.md:24; src/routes/auth.js:6; src/routes/projetos.js:8 |
-| Validação e aprovação final | Respostas reais, lista de melhorias, execução integrada aprovada e eventual tag continuam pendentes | docs/congelamento.md:41; docs/melhorias-implementadas.md:42 |
+| Validação e aprovação final | Uma resposta real consolidada; continuam pendentes observações por tarefa, esclarecimento da dificuldade, decisão de escopo e aprovação integrada | docs/validacao/resultados.md; docs/congelamento.md; docs/melhorias-implementadas.md |
 | Manual e móvel | PDF e prints reais pendentes; nenhuma afirmação de funcionamento no celular; estimativa documental de 5,06 páginas, acima da meta de 3–4 | docs/manual/verificacoes.md:35; :36; :37; :38 |
 
 ## 9. Entregáveis da etapa final
@@ -294,6 +295,6 @@ Não foi localizada a Tabela 07 da versão 3.0. Portanto, não foram inventados 
 | Regra | Aplicação nesta entrega | Fonte (arquivo:linha ou comando) |
 |---|---|---|
 | Evidência funcional | Leitura de código e contrato, separada de execução e aceite | src/routes/index.js:15; scripts/check.js:18; docs/congelamento.md:16 |
-| Evidência de validação | Somente dados reais processados poderiam sustentar resultados e citações do parceiro; exemplos não foram usados | docs/validacao/resultados.md:29; docs/melhorias-implementadas.md:7 |
+| Evidência de validação | CSV real consolidado em 28/11/2026 e confirmação de uso direto pela equipe; notas como autorrelato, sem usar exemplos ou presumir conclusão de tarefas | docs/validacao/resultados.md |
 | Figuras novas | Figura 16 prevista para projeto/cliente; Figura 17 para diário com fotos; Figura 18 para orçamento/mensagem; são capturas pendentes, não provas já produzidas para estas seções | Fluxos implementados em Projetos.jsx:147, Diario.jsx:330 e Orcamentos.jsx:683; convenção editorial recebida no pedido |
-| Tabelas novas | Tabela 11: linha do tempo; Tabela 12: evolução em números; Tabela 13: situação das evidências de validação; Tabela 14: melhorias e origem; Tabela 15: dificuldades e soluções; Tabela 16: entregáveis e pendências | docs/documento-final/secoes-26-31.md:7; :28; :56; :114; :136; :153; títulos editoriais baseados neste levantamento |
+| Tabelas novas | Tabela 11: linha do tempo; Tabela 12: evolução em números; Tabela 13: respostas individuais da validação com o parceiro; Tabela 14: melhorias e origem; Tabela 15: dificuldades e soluções; Tabela 16: entregáveis e pendências | docs/documento-final/secoes-26-31.md:7; docs/documento-final/secoes-26-31.md:28; docs/documento-final/secoes-26-31.md:56; docs/documento-final/secoes-26-31.md:113; docs/documento-final/secoes-26-31.md:132; docs/documento-final/secoes-26-31.md:151; títulos editoriais baseados neste levantamento |

@@ -12,7 +12,7 @@ O programa avaliou **98 pares/contextos de tema: 76 calculáveis, 1 abaixo do m�
 
 ## 2. Metodologia e limites
 
-Análise estática em **28/11/2026**, sobre a base `4c2b20d`, na branch `docs/ux-auditoria`. O grupo manteve o congelamento: esta entrega documenta e recomenda; não altera o produto. Foram lidos README, contrato da API, contexto de validação, HTML inicial, App, todas as páginas, componentes, hook, os 7 CSS e os 10 serviços do front. Os exemplos de docs/validacao/resultados.md:3 são fictícios e não foram tratados como testes ou respostas de usuários. Não foram executados navegador, leitor de tela, serviços, migrações ou testes com usuários nesta auditoria.
+Análise estática em **28/11/2026**, sobre a base `4c2b20d`, na branch `docs/ux-auditoria`. O grupo manteve o congelamento: esta entrega documenta e recomenda; não altera o produto. Foram lidos README, contrato da API, contexto de validação, HTML inicial, App, todas as páginas, componentes, hook, os 7 CSS e os 10 serviços do front. Os arquivos de docs/validacao/exemplos são fictícios e não foram tratados como respostas de usuários. O retorno real recebido depois da auditoria estática está separado no complemento 5.10. Não foram executados navegador, leitor de tela, serviços, migrações ou testes com usuários nesta auditoria. Como complemento documental de 28/11/2026, o grupo consolidou uma resposta do parceiro após uso direto, confirmado pela equipe; isso não equivale à execução do checklist pela auditoria.
 
 Critérios: [as dez heurísticas de Nielsen](https://www.nngroup.com/articles/ten-usability-heuristics/), [WCAG 2.1](https://www.w3.org/TR/WCAG21/), consistência, prevenção de erros e tarefas do engenheiro em campo. A classificação estática registra presença e lacunas de código; não certifica conformidade. **2.5.5, alvos de 44 × 44 CSS px, é nível AAA na WCAG 2.1** e foi usado como referência adicional de campo. Preferência automática de esquema de cores também não é requisito AA isolado. O atributo de idioma atende ao escopo de 3.1.1, embora tenha sido solicitado junto de 2.4.2.
 
@@ -446,10 +446,18 @@ Modelo de contagem: partida no login ou no Dashboard já autenticado; cada ativa
 - Zoom, refluxo, larguras 375/768/320, alvos efetivos, câmera e alcance com uma mão: exigem viewport/dispositivo e medição.
 - Persistência do tema, rotas diretas ao recarregar, expiração efetiva de sessão, falhas e espera durante gravação: exigem ambiente executado e simulação controlada.
 - Download, impressão, abertura externa, bloqueio de janela, cópia e entrega de mensagem: dependem de permissões do navegador, serviço externo ou dispositivo. O retorno nulo de window.open com noopener não é um diagnóstico confiável de bloqueio.
-- Eficiência real, entendimento dos termos, uso sob sol, rapidez de execução, satisfação e resultados de validação: exigem observação/participantes; exemplos documentados não fornecem esses resultados.
+- Eficiência medida, entendimento observado dos termos, uso sob sol e rapidez de execução: exigem observação e medidas de tarefas. O questionário real fornece percepções de um parceiro após uso direto, não esses testes nem resultados generalizáveis.
 - Conformidade integral de RNF03/RNF05: faltam testes e, para a segunda, o enunciado original. Não foram inventados requisitos a partir das siglas.
 
 Os procedimentos correspondentes estão em [checklist-teste-manual.md](checklist-teste-manual.md), com resultados propositalmente em branco.
+
+### 5.10 Complemento: retorno real do parceiro em 28/11/2026
+
+Após a auditoria estática, a equipe forneceu o CSV `Formulário - Programação para Web.csv` e confirmou que o engenheiro civil parceiro usou diretamente o sistema antes de responder. O grupo registrou a consolidação anônima em [resultados da validação](../validacao/resultados.md), com identificação da fonte e link do formulário. O preenchimento ocorreu em 28/11/2026; data/duração do teste e execução de cada tarefa não foram informadas.
+
+As oito notas individuais, na ordem do instrumento, foram **4 / 5 / 4 / 4 / 4 / 4 / 5 / 4**. O parceiro valorizou o visual e a simplicidade do design. Mencionou funcionalidades e desfazer alterações, com redação que exige esclarecer a operação e o comportamento esperado; solicitou também gerar ART por modelo de cidade/estado. O comentário livre ficou vazio. A pergunta adicional de recomendação de 0 a 10 não consta do CSV, e a nota 4 de recomendação pertence à afirmação de 1 a 5.
+
+Esses dados são percepção após uso direto. A nota 5 de rapidez não é cronometragem; a intenção de uso não comprova adoção. A menção a desfazer pode orientar a revisão de controle e descarte, mas não comprova UX10 ou outra falha técnica específica. A demanda de ART é futura, não uma funcionalidade existente nem correção aprovada no congelamento. Os **17 achados e suas gravidades continuam resultados da inspeção de código**, sem serem reclassificados como falhas observadas pelo parceiro. Os **38 testes manuais continuam sem resultados registrados**.
 
 ## 6. Recomendações
 
@@ -476,9 +484,9 @@ Lista limitada a **8**, todos sim no critério de congelamento. A auditoria não
 
 ### 6.3 Verificações de aceite desta entrega
 
-As saídas programáticas foram apresentadas no terminal desta entrega. O cálculo produziu `98 contextos de tema; 76 calculáveis; 22 não calculáveis; 1 falha: switch-knob normal, 1,482266131414131 < 3`. O inventário produziu `7 páginas; 3 arquivos de componentes; 22 ícones exportados; 14 combinações de botão; 4 wrappers de campo; 3 tamanhos/5 modais; 3 combinações/5 tabelas; 8 combinações de cartão; 6 selos; 41 cores; 16 tamanhos de fonte`.
+No registro original da auditoria, commit 41c7c5c, as saídas programáticas foram apresentadas no terminal. O cálculo produziu `98 contextos de tema; 76 calculáveis; 22 não calculáveis; 1 falha: switch-knob normal, 1,482266131414131 < 3`. O inventário produziu `7 páginas; 3 arquivos de componentes; 22 ícones exportados; 14 combinações de botão; 4 wrappers de campo; 3 tamanhos/5 modais; 3 combinações/5 tabelas; 8 combinações de cartão; 6 selos; 41 cores; 16 tamanhos de fonte`.
 
-A validação documental confere cada linha de achado com expressão regular de caminho:linha e verifica a existência das linhas citadas; uma amostra explícita de dez referências é exibida no terminal. Também compara os hashes dos **146 arquivos previamente inventariados** (145 versionados e um arquivo temporário preexistente do editor), verifica a ausência de literais de credenciais proibidos e confere que os dois campos de resultado do checklist continuam vazios. O estado inicial já tinha alterações em .dockerignore e docs/2026-10-26.md e um arquivo de troca do editor em docs/video; todos foram preservados e excluídos do commit. O diff do commit deve conter somente os dois documentos de docs/ux.
+A validação documental confere cada linha de achado com expressão regular de caminho:linha e verifica a existência das linhas citadas; uma amostra explícita de dez referências é exibida no terminal. Também compara os hashes dos **146 arquivos previamente inventariados** (145 versionados e um arquivo temporário preexistente do editor), verifica a ausência de literais de credenciais proibidos e confere que os dois campos de resultado do checklist continuam vazios. O estado inicial já tinha alterações em .dockerignore e docs/2026-10-26.md e um arquivo de troca do editor em docs/video; todos foram preservados e excluídos do commit. O diff daquele commit contém somente os dois documentos de docs/ux; o complemento posterior de validação pertence à atualização documental do retorno real.
 
 **NÃO VERIFICADO:** build e execução do sistema, medição em navegador, leitor de tela, dispositivos e simulações de rede/sessão. Não houve mudança de código de produto que justificasse build/testes nesta tarefa; a análise não autoriza tratar o checklist como executado. As razões e procedimentos estão em 5.9 e no checklist. Os arquivos auxiliares de inventário e cálculo foram temporários e removidos ao concluir; nenhum foi adicionado ao repositório.
 
@@ -492,4 +500,4 @@ Entre os pontos fortes estão os controles nativos, os rótulos de formulário, 
 
 O cálculo programático abrangeu 98 pares de contexto e tema. Destes, 76 permitiram calcular a razão de contraste; um ficou abaixo do mínimo adotado. Outros 22 dependeram de transparência ou gradiente. Esses números não certificam a acessibilidade das telas.
 
-Não foram realizados testes em navegador, com leitor de tela ou com usuários nesta etapa. Responsividade, foco, anúncios e interação em campo permanecem sujeitos ao checklist manual. O grupo deverá recuperar o enunciado original de RNF05 e avaliar as oito correções prioritárias propostas, preservando o congelamento e o contrato existente.
+Nesta auditoria não foram executados navegador ou leitor de tela. Em complemento, uma resposta real após uso direto, confirmado pela equipe, registrou percepção favorável do visual e da simplicidade, menção a desfazer alterações e pedido de geração de ART. Sem tempos ou observações por tarefa, o questionário não comprova eficiência medida nem os achados de código. O checklist manual e o enunciado original de RNF05 permanecem pendentes; os pedidos não foram implementados.

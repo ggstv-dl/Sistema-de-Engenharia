@@ -1,45 +1,15 @@
-import { useState } from "react";
+import { validarAcesso as validate } from "../utils/validacao";
+import Field from "../components/Campo";
+import { useEffect, useState } from "react";
+import { focusInvalid } from "../hooks/useFormUX";
 import { login, registrar } from "../services/authService";
 import { useHighContrast } from "../hooks/useHighContrast";
 import logoAzul from "../assets/logo-principal-azul.png";
-import "../styles/login.css";
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function validate({ mode, nome, email, senha, confirmar }) {
-  const errors = {};
-  if (mode === "criar" && nome.trim().length < 3)
-    errors.nome = "Informe seu nome completo.";
-  if (!email.trim()) errors.email = "Informe seu e-mail.";
-  else if (!EMAIL_REGEX.test(email.trim())) errors.email = "E-mail inválido.";
-  if (!senha) errors.senha = "Informe sua senha.";
-  else if (mode === "criar" && senha.length < 8)
-    errors.senha = "A senha deve ter ao menos 8 caracteres.";
-  else if (mode !== "criar" && senha.length < 6)
-    errors.senha = "A senha deve ter ao menos 6 caracteres.";
-  if (mode === "criar" && senha && confirmar !== senha)
-    errors.confirmar = "As senhas não são iguais.";
-  return errors;
-}
-
-function Field({ id, label, error, children }) {
-  return (
-    <div className="field">
-      <label htmlFor={id}>{label}</label>
-      {children}
-      {error && (
-        <span id={`${id}-error`} className="error" role="alert">
-          {error}
-        </span>
-      )}
-    </div>
-  );
-}
-
-export default function Login({ onSuccess }) {
+export default function Login({ onSuccess, sessionMessage, embedded = false, expectedEmail = "" }) {
   const [mode, setMode] = useState("entrar"); // "entrar" | "criar"
   const [nome, setNome] = useState("");
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(expectedEmail);
   const [senha, setSenha] = useState("");
   const [confirmar, setConfirmar] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -49,21 +19,31 @@ export default function Login({ onSuccess }) {
   const [highContrast, toggleContrast] = useHighContrast();
 
   const isCreate = mode === "criar";
+  const Container = embedded ? "section" : "main";
+  useEffect(() => {
+    const anterior = document.title;
+    document.title = `${embedded ? "Confirmar acesso" : isCreate ? "Criar conta" : "Entrar"} | Sistema de Engenharia`;
+    return () => { if (embedded) document.title = anterior; };
+  }, [isCreate, embedded]);
 
   function changeMode(next) {
-    if (loading) return;
+    if (embedded || loading || next === mode) return;
     setMode(next);
+    setSenha("");
+    setConfirmar("");
+    setShowPassword(false);
     setErrors({});
     setServerError("");
   }
 
   async function handleSubmit(event) {
     event.preventDefault();
+    if (loading) return;
     setServerError("");
 
     const found = validate({ mode, nome, email, senha, confirmar });
     setErrors(found);
-    if (Object.keys(found).length > 0) return;
+    if (Object.keys(found).length > 0) { focusInvalid(); return; }
 
     setLoading(true);
     try {
@@ -84,7 +64,7 @@ export default function Login({ onSuccess }) {
   const describe = (key) => (errors[key] ? `${key}-error` : undefined);
 
   return (
-    <main className="login-page">
+    <Container className={`login-page${embedded ? " login-embedded" : ""}`}>
       <button
         type="button"
         role="switch"
@@ -103,38 +83,40 @@ export default function Login({ onSuccess }) {
           <img className="logo-img" src={logoAzul} alt="Leandro Barros - Engenheiro Civil" />
         </div>
 
-        <div className="tabs" role="tablist" aria-label="Acesso">
+        {!embedded && <div className="tabs" role="group" aria-label="Acesso">
           <button
             type="button"
-            role="tab"
+
             className="tab"
-            aria-selected={!isCreate}
+            aria-pressed={!isCreate}
             onClick={() => changeMode("entrar")}
           >
             Entrar
           </button>
           <button
             type="button"
-            role="tab"
+
             className="tab"
-            aria-selected={isCreate}
+            aria-pressed={isCreate}
             onClick={() => changeMode("criar")}
           >
             Criar conta
           </button>
-        </div>
+        </div>}
 
-        <h1 id="login-title">{isCreate ? "Criar conta" : "Entrar"}</h1>
+        <h1 id="login-title">{embedded ? "Confirmar acesso" : isCreate ? "Criar conta" : "Entrar"}</h1>
         <p className="subtitle">
           {isCreate
             ? "Cadastre-se para usar o sistema de gestão de obras"
             : "Acesse o sistema de gestão de obras"}
         </p>
 
-        <form onSubmit={handleSubmit} noValidate>
+        {sessionMessage && <p className="ux-offline" role="status">{sessionMessage}</p>}
+        <form onSubmit={handleSubmit} noValidate aria-busy={loading}>
           {isCreate && (
             <Field id="nome" label="Nome completo" error={errors.nome}>
               <input
+                maxLength={100}
                 id="nome"
                 type="text"
                 placeholder="Seu nome"
@@ -150,7 +132,9 @@ export default function Login({ onSuccess }) {
 
           <Field id="email" label="E-mail" error={errors.email}>
             <input
-              id="email"
+              maxLength={254}
+              id="email" required
+              readOnly={embedded}
               type="email"
               placeholder="voce@exemplo.com"
               autoComplete="email"
@@ -166,7 +150,7 @@ export default function Login({ onSuccess }) {
           <Field id="senha" label="Senha" error={errors.senha}>
             <div className="password-wrap">
               <input
-                id="senha"
+                id="senha" required
                 type={showPassword ? "text" : "password"}
                 placeholder={isCreate ? "Mínimo de 8 caracteres" : "Sua senha"}
                 autoComplete={isCreate ? "new-password" : "current-password"}
@@ -189,7 +173,7 @@ export default function Login({ onSuccess }) {
 
           {isCreate && (
             <Field
-              id="confirmar"
+              id="confirmar" required
               label="Confirmar senha"
               error={errors.confirmar}
             >
@@ -224,6 +208,6 @@ export default function Login({ onSuccess }) {
           </button>
         </form>
       </section>
-    </main>
+    </Container>
   );
 }

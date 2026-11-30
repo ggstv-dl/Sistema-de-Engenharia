@@ -63,3 +63,7 @@ Tipo: parágrafo, resposta opcional. O grupo deverá repetir a orientação de n
 ## Uso na alternativa por vídeo
 
 Na alternativa por vídeo, o grupo utilizará este formulário somente para recolher opiniões sobre as telas e orientará o participante a deixar em branco o que não experimentou, sobretudo uso sem ajuda e rapidez do registro. A equipe manterá esse CSV separado do teste prático, sem misturar resultados ou registrar tarefas como concluídas apenas pela visualização do vídeo.
+
+## Aplicação recebida em 28/11/2026
+
+O instrumento acima registra o planejamento original. No CSV efetivamente entregue, o grupo encontrou 15 perguntas, além do horário: 3 perfis, as mesmas 8 afirmações sem prefixos numéricos e 4 abertas. A pergunta separada R1 de 0 a 10 não consta da exportação, e a pergunta de experiência usa “trabalha com construção civil”. O grupo preservou essas diferenças, sem completar dados ou renomear retroativamente as respostas. A equipe confirmou uso direto do sistema pelo parceiro antes de responder. Consulte a [consolidação real e seus limites](resultados.md), incluindo a incompatibilidade com o formato exigido pelo resumo local existente.

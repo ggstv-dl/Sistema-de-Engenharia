@@ -1,0 +1,40 @@
+.module-form { padding: 20px; display: grid; gap: 16px; margin-bottom: 20px; }
+.module-form form, .module-form label { display: grid; gap: 10px; min-width: 0; }
+.module-form input, .module-form select, .module-form textarea { width: 100%; min-width: 0; }
+.module-form textarea { min-height: 110px; }
+.documentos-lista { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); gap: 16px; }
+.documento { padding: 16px; overflow-wrap: anywhere; }
+.documento h2 { font-size: 1rem; margin-top: 0; }
+.sidebar-panel { overflow-y: auto; }
+.kanban { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; align-items: start; }
+.kanban-coluna { padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); min-width: 0; }
+.kanban-coluna h2 { font-size: 1rem; overflow-wrap: anywhere; }
+.kanban-item { padding: 14px; margin-bottom: 12px; display: grid; gap: 10px; overflow-wrap: anywhere; cursor: grab; }
+.kanban-item h3,.kanban-item p { margin: 0; }
+.kanban-item h3 { font-size: 1rem; }
+.kanban-item label { display: grid; gap: 8px; }
+.kanban-item select { width: 100%; min-width: 0; }
+.kanban-coluna .table-footer { display: grid; gap: 12px; padding: 8px 0; }
+@media(max-width:1200px) { .kanban { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .kanban { grid-template-columns: minmax(0,1fr); } }
+.module-form select, .itens-editor select, .kanban-item select {
+  min-height: 44px; padding: 10px 12px; border: 1px solid var(--border-input);
+  border-radius: 8px; color: var(--text); background: var(--card); font: inherit; font-size: 1rem;
+}
+.check-label, .ux-filter .check-label { display: flex; flex-direction: row; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.check-label input[type="checkbox"] { flex: none; width: 22px; height: 22px; min-height: 22px; padding: 0; margin: 0; }
+.whatsapp-envio { border-top: 1px solid var(--border); margin-top: 20px; padding-top: 12px; }
+.whatsapp-envio .btn { margin: 8px 0; }
+
+/* A grade mantém o mesmo espaçamento com rótulos de uma ou mais linhas. */
+.module-form > h2, .module-form > p { margin: 0; }
+.module-form .form-grid { gap: 16px; align-items: start; }
+.module-form .form-grid > label { margin: 0; align-content: start; }
+.module-form select, .itens-editor select { min-height: 52px; }
+.module-form .itens-editor { margin: 0; padding: 16px; }
+.module-form input[type="file"] { padding: 6px 8px; font-size: 1rem; }
+.module-form input[type="file"]::file-selector-button {
+  min-height: 36px; margin-right: 8px; padding: 4px 10px;
+  color: var(--text); background: var(--surface-2); font: inherit;
+  font-size: .9rem; border: 1px solid var(--border-input); border-radius: 6px; cursor: pointer;
+}

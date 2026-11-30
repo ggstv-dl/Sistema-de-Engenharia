@@ -1,3 +1,6 @@
+import { lerProjetosDemo as lerExemplo, gravarProjetosDemo as gravarExemplo } from "./demo/projetos";
+import { buscarPagina, paginaLocal } from "./paginacao";
+import { matchesSearch } from "../hooks/useFormUX";
 import { request } from "./api";
 import { getToken } from "./authService";
 import { listarClientes } from "./clientesService";
@@ -39,13 +42,14 @@ function normalizar(p) {
     status: p.status ?? "planejamento",
     prioridade: p.prioridade ?? "media",
     progresso: Number.isFinite(p.progresso) ? p.progresso : null, // (*)
-    dataInicio: String(p.dataInicio ?? p.criadoEm ?? "").slice(0, 10),
+    dataInicio: String(p.dataInicio ?? "").slice(0, 10),
   };
 }
 
 function montarCorpo(d) {
   return {
     titulo: d.titulo,
+    ...(d.clienteId ? { clienteId: String(d.clienteId) } : {}),
     ...(d.descricao !== undefined ? { descricao: d.descricao } : {}),
     status: d.status,
     prioridade: d.prioridade,
@@ -55,39 +59,6 @@ function montarCorpo(d) {
 }
 
 // ---- Dados de exemplo ----
-
-const EXEMPLO = [
-  { id: 1, titulo: "Residencial Flora", cliente: "Construtora Flora", engenheiro: "Eng. Carlos", localizacao: "São Paulo, SP", status: "em_andamento", prioridade: "alta", progresso: 65, dataInicio: "2026-01-12" },
-  { id: 2, titulo: "Edifício Alpha", cliente: "Grupo Alpha", engenheiro: "Eng. Maria", localizacao: "Curitiba, PR", status: "planejamento", prioridade: "media", progresso: 10, dataInicio: "2026-03-05" },
-  { id: 3, titulo: "Condomínio Porto Belo", cliente: "Porto Belo Empreendimentos", engenheiro: "Eng. Maria", localizacao: "Itajaí, SC", status: "em_andamento", prioridade: "alta", progresso: 45, dataInicio: "2025-11-22" },
-  { id: 4, titulo: "Reforma Central Park", cliente: "Central Park Administradora", engenheiro: "Eng. Carlos", localizacao: "São Paulo, SP", status: "concluido", prioridade: "baixa", progresso: 100, dataInicio: "2025-10-10" },
-  { id: 5, titulo: "Galpão Norte", cliente: "Logística Norte", engenheiro: "Eng. Ricardo", localizacao: "Balsas, MA", status: "em_andamento", prioridade: "media", progresso: 30, dataInicio: "2026-02-02" },
-  { id: 6, titulo: "Ponte Rio Verde", cliente: "Prefeitura de Rio Verde", engenheiro: "Eng. Ricardo", localizacao: "Rio Verde, GO", status: "em_andamento", prioridade: "alta", progresso: 80, dataInicio: "2025-12-01" },
-  { id: 7, titulo: "Shopping Aurora", cliente: "Aurora Shopping S.A.", engenheiro: "Eng. Carlos", localizacao: "Goiânia, GO", status: "planejamento", prioridade: "alta", progresso: 5, dataInicio: "2026-04-15" },
-  { id: 8, titulo: "Escola Municipal Vila Nova", cliente: "Prefeitura de Balsas", engenheiro: "Eng. Maria", localizacao: "Balsas, MA", status: "concluido", prioridade: "media", progresso: 100, dataInicio: "2025-08-18" },
-  { id: 9, titulo: "Residencial Bela Vista", cliente: "Bela Vista Incorporadora", engenheiro: "Eng. Ricardo", localizacao: "Teresina, PI", status: "cancelado", prioridade: "baixa", progresso: 20, dataInicio: "2025-09-09" },
-  { id: 10, titulo: "Clínica São Lucas", cliente: "Clínica São Lucas", engenheiro: "Eng. Carlos", localizacao: "Imperatriz, MA", status: "em_andamento", prioridade: "media", progresso: 55, dataInicio: "2026-01-26" },
-  { id: 11, titulo: "Armazém Cerrado", cliente: "Agro Cerrado", engenheiro: "Eng. Ricardo", localizacao: "Uruçuí, PI", status: "planejamento", prioridade: "baixa", progresso: 0, dataInicio: "2026-05-04" },
-  { id: 12, titulo: "Centro Esportivo Municipal", cliente: "Prefeitura de Balsas", engenheiro: "Eng. Maria", localizacao: "Balsas, MA", status: "em_andamento", prioridade: "media", progresso: 70, dataInicio: "2025-10-30" },
-];
-
-function lerExemplo() {
-  try {
-    const salvo = localStorage.getItem(STORAGE_KEY);
-    if (salvo) return JSON.parse(salvo);
-  } catch {
-    // sem armazenamento: usa os dados originais
-  }
-  return EXEMPLO.map((p) => ({ ...p }));
-}
-
-function gravarExemplo(lista) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
-  } catch {
-    // sem armazenamento: não guarda
-  }
-}
 
 const esperar = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -136,4 +107,32 @@ export async function salvarProjeto(dados) {
     }
     await request(PROJETOS_PATH, { method: "POST", body: { ...corpo, clienteId: dados.clienteId }, token });
   }
+}
+
+export async function listarProjetosPaginados(filtros, signal) {
+  if (!USE_MOCK) return buscarPagina('/api/projetos', filtros, normalizar, signal);
+  const todos = await listarProjetos();
+  const lista = todos.filter(item => matchesSearch(filtros.busca || '', ...Object.values(item).filter(v => typeof v === 'string'))
+    && (!filtros.status || item.status === filtros.status)
+    && (!filtros.prioridade || item.prioridade === filtros.prioridade)
+    && (!filtros.engenheiro || item.engenheiro === filtros.engenheiro)
+    && (!filtros.projetoId || String(item.projetoId) === String(filtros.projetoId))
+    && (!filtros.de || item.data >= filtros.de) && (!filtros.ate || item.data <= filtros.ate));
+  if (filtros.ordem === 'nome') lista.sort((a,b) => (a.titulo || a.nome).localeCompare(b.titulo || b.nome, 'pt-BR'));
+  if (filtros.ordem === 'data') lista.sort((a,b) => (b.dataInicio || '').localeCompare(a.dataInicio || ''));
+  if (filtros.ordem === 'prioridade') { const peso = { alta: 0, media: 1, baixa: 2 }; lista.sort((a,b) => peso[a.prioridade] - peso[b.prioridade]); }
+  const resultado = paginaLocal(lista, filtros);
+  resultado.totalGeral = todos.length;
+  return resultado;
+}
+
+export async function moverEtapaProjeto(projeto, status) {
+  if (USE_MOCK) {
+    const lista = lerExemplo();
+    const atual = lista.find(p => String(p.id) === String(projeto.id));
+    if (!atual) throw new Error('Projeto não encontrado.');
+    if (atual.status !== projeto.status) throw new Error('O projeto mudou de etapa. Atualize o quadro.');
+    atual.status = status; gravarExemplo(lista); return;
+  }
+  return request(`/api/projetos/${projeto.id}/status`, { method: 'PUT', token: getToken(), body: { status, statusAnterior: projeto.status } });
 }

@@ -1,0 +1,11 @@
+/* Extensões funcionais: reutilizam as variáveis e componentes do tema original. */
+.ux-results { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
+.ux-notice { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; padding:12px 16px; border-inline-start:4px solid var(--focus); }
+.ux-skip { position:fixed; top:8px; left:8px; z-index:100; transform:translateY(-150%); background:var(--card); color:var(--text); padding:12px; border:2px solid var(--focus); border-radius:6px; }
+.ux-skip:focus { transform:none; }
+.ux-offline { padding:10px 12px; margin-bottom:16px; border:1px solid var(--border-input); border-radius:8px; background:var(--surface-2); color:var(--text); }
+.ux-field-note { margin:4px 0 0; color:var(--muted); font-size:.8rem; }
+.ux-filter { display:flex; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:12px; }
+.ux-filter .select-label { align-items:stretch; gap:4px; }
+@media(max-width:800px) { .ux-filter .search, .ux-filter .select { max-width:100%; } .ux-filter { gap:8px; } }
+@media print { .ux-results,.ux-notice,.ux-skip,.ux-offline,.ux-filter { display:none; } }

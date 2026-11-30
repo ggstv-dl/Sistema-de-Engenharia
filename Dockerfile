@@ -4,7 +4,9 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 COPY prisma ./prisma
 RUN npm ci && npx prisma generate
+COPY shared ./shared
 COPY src ./src
 COPY scripts ./scripts
+COPY tests ./tests
 EXPOSE 3000
 CMD ["npm", "start"]

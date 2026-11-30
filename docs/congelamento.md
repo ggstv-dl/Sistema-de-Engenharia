@@ -9,7 +9,7 @@ O grupo registrou o congelamento de escopo; a aprovação dos testes integrados 
 
 ## Decisão e melhorias
 
-`docs/validacao/melhorias.md` está ausente, e `docs/validacao/resultados.md:1` ainda descreve o resumo local com exemplos fictícios. Conforme a Parte A, o grupo pulou a Parte B. Nenhuma melhoria de código foi implementada nesta execução; o [registro das melhorias](melhorias-implementadas.md) relaciona somente alterações estruturais comprovadas no histórico recente.
+No corte de 19/11/2026, `docs/validacao/melhorias.md` estava ausente, e `docs/validacao/resultados.md` descrevia o resumo local com exemplos fictícios. Conforme a Parte A, o grupo pulou a Parte B. Nenhuma melhoria de código foi implementada nesta execução; o [registro das melhorias](melhorias-implementadas.md) relaciona somente alterações estruturais comprovadas no histórico recente.
 
 ## Testes executados
 
@@ -38,7 +38,7 @@ Os estados abaixo descrevem o código existente, sem atribuir correções a 19/1
 
 ## Pendências para aprovação
 
-Nenhum dos itens (a)–(g) ficou FALTA. FALTA disponibilizar os documentos reais da validação mencionados no pedido, demonstrar o smoke integrado sem falhas e executar a coleção com Newman disponível. A Parte D não foi executada: a Parte C não obteve aprovação integrada e não há correções pequenas identificadas.
+Nenhum dos itens (a)–(g) ficou FALTA. Naquele corte, faltavam os documentos reais da validação mencionados no pedido, demonstrar o smoke integrado sem falhas e executar a coleção com Newman disponível. A Parte D não foi executada: a Parte C não obteve aprovação integrada e não há correções pequenas identificadas.
 
 O critério de `git status` limpo não foi atendido porque já existiam alterações do usuário em `.dockerignore` e `docs/2026-10-26.md`; elas foram preservadas fora deste commit. O registro não declara prontidão para tag. Não foram realizados push, merge ou tag.
 
@@ -60,3 +60,9 @@ Trechos preservados das fontes existentes, sem ampliação do escopo:
 - “Clientes são globais, conforme o schema; não têm dono por engenheiro.” — [README.md:151](../README.md).
 
 **A partir deste ponto, somente correções de defeito.**
+
+## Atualização documental da validação — 28/11/2026
+
+O grupo recebeu uma resposta real do engenheiro civil parceiro, após uso direto confirmado pela equipe. [Resultados e limites](validacao/resultados.md) passaram a registrar as notas individuais, o elogio ao visual/simplicidade, a menção ambígua a desfazer alterações e o pedido de geração de ART por modelo da cidade/estado. O CSV original permaneceu fora do repositório.
+
+A ausência anterior de respostas reais foi superada por essa consolidação; não foram disponibilizadas observações ou tempos de T1–T5. Os testes integrados registrados acima não foram repetidos nesta atualização. Nenhuma correção funcional, geração de ART ou mudança de escopo foi implementada. A expectativa de desfazer exige esclarecimento antes de classificar uma correção; ART permanece demanda futura, sem exceção aprovada ao congelamento. A nota favorável do parceiro não substitui homologação técnica.

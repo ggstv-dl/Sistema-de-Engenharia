@@ -1,3 +1,4 @@
+const limites = require('../../shared/limites.json');
 const projetosService = require('../services/projetosService');
 const ErroHttp = require('../lib/erroHttp');
 const { statusProjeto, prioridadesProjeto } = require('../lib/constantesProjeto');
@@ -33,6 +34,7 @@ function validarDataInicio(valor) {
 }
 
 async function listar(req, res) {
+  if (req.query.pagina !== undefined) return res.json(await projetosService.listarPaginado(req.usuario.sub, require('../lib/listagem').parametros(req.query)));
   const projetos = await projetosService.listar(req.usuario.sub);
   return res.json(projetos);
 }
@@ -42,7 +44,7 @@ function validarDadosProjeto(corpo, parcial = false) {
   const dados = {};
 
   if (!parcial || titulo !== undefined) {
-    if (typeof titulo !== 'string' || titulo.trim().length < 3 || titulo.trim().length > 150) {
+    if (typeof titulo !== 'string' || titulo.trim().length < limites.titulo.min || titulo.trim().length > limites.titulo.max) {
       throw new ErroHttp(400, 'O título deve ter entre 3 e 150 caracteres.');
     }
     dados.titulo = titulo.trim();

@@ -11,6 +11,30 @@
   min-width: 200px;
 }
 
+.ux-filter.diario-filtros {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) repeat(2, minmax(0, 170px));
+  align-items: flex-end;
+}
+
+.diario-filtros .search {
+  width: 100%;
+  max-width: none;
+}
+
+.diario-filtros .select-label {
+  align-items: flex-start;
+  gap: 4px;
+  margin: 0;
+}
+
+.diario-filtros input {
+  box-sizing: border-box;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+}
+
 textarea {
   width: 100%;
   min-height: 64px;
@@ -197,6 +221,13 @@ textarea:focus-visible {
   border-bottom: 0;
 }
 
+.qtd-list li > strong {
+  flex: none;
+  min-width: 2ch;
+  white-space: nowrap;
+  text-align: right;
+}
+
 /* ---------- Janela de detalhes ---------- */
 .detalhe .reg-label {
   margin-top: 18px;
@@ -306,20 +337,6 @@ dialog.modal.modal-lg {
 .file-btn:focus-within {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
-}
-
-@media (max-width: 700px) {
-  .reg-body {
-    grid-template-columns: 1fr;
-  }
-
-  .linha {
-    grid-template-columns: minmax(0, 1fr) 76px 40px;
-  }
-
-  .select-wide {
-    width: 100%;
-  }
 }
 
 .foto-indisponivel {

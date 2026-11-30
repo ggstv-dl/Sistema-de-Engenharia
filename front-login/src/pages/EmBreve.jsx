@@ -5,11 +5,11 @@ export default function EmBreve({ titulo }) {
       <header className="page-header">
         <div>
           <h1>{titulo}</h1>
-          <p className="page-subtitle">Esta tela será a próxima a ser construída.</p>
+          <p className="page-subtitle">Funcionalidade ainda não disponível neste ambiente.</p>
         </div>
       </header>
       <div className="card state">
-        <p>Em breve.</p>
+        <p>Continue usando as áreas disponíveis no menu. A geração de relatórios está disponível apenas na demonstração.</p>
       </div>
     </>
   );

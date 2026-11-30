@@ -135,7 +135,7 @@ export async function gerarRelatorio(dados) {
   await request(RELATORIOS_PATH, {
     method: "POST",
     token: getToken(),
-    body: { tipo: dados.tipo, projeto: dados.projeto === "todos" ? null : dados.projeto, de: dados.de || null, ate: dados.ate || null },
+    body: { tipo: dados.tipo, projeto: dados.projeto === "todos" ? null : dados.projeto, de: dados.de || null, ate: dados.ate || null, formato: dados.formato || "csv" },
   });
 }
 

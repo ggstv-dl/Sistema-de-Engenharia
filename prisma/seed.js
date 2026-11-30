@@ -46,25 +46,12 @@ async function main() {
     create: { nome: 'Maria Oliveira', email: 'maria@engineer.com', senha: senhaHash },
   });
 
-  const cliente1 = await prisma.cliente.upsert({
-    where: { email: 'contato@construcoraabc.com' },
-    update: {},
-    create: {
-      nome: 'Construtora ABC Ltda',
-      email: 'contato@construcoraabc.com',
-      telefone: '(11) 98888-7777',
-    },
-  });
-
-  const cliente2 = await prisma.cliente.upsert({
-    where: { email: 'contato@engenhariaxyz.com' },
-    update: {},
-    create: {
-      nome: 'Engenharia XYZ',
-      email: 'contato@engenhariaxyz.com',
-      telefone: '(21) 97777-6666',
-    },
-  });
+  async function clienteDemo(dados, engenheiroId) {
+    const existente = await prisma.cliente.findFirst({ where: { email: dados.email, acessos: { some: { engenheiroId } } } });
+    return existente || prisma.cliente.create({ data: { ...dados, donoId: engenheiroId, acessos: { create: { engenheiroId } } } });
+  }
+  const cliente1 = await clienteDemo({ nome: 'Construtora ABC Ltda', email: 'contato@construcoraabc.com', telefone: '(11) 98888-7777' }, engenheiro1.id);
+  const cliente2 = await clienteDemo({ nome: 'Engenharia XYZ', email: 'contato@engenhariaxyz.com', telefone: '(21) 97777-6666' }, engenheiro2.id);
 
   const { projeto: projeto1, criado: criado1 } = await obterOuCriarProjeto({
     titulo: 'Residencial Green Valley',

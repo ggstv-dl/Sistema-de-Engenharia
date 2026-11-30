@@ -1,0 +1,32 @@
+# Render Blueprint: um serviço gratuito para React + API.
+# Banco e bucket privado são criados separadamente no Supabase (docs/hospedagem.md).
+services:
+  - type: web
+    name: sistema-engenharia
+    runtime: node
+    plan: free
+    region: virginia
+    buildCommand: npm ci --include=dev && npm run build:deploy
+    startCommand: npm run start:deploy
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: SERVE_FRONTEND
+        value: "true"
+      - key: STORAGE_DRIVER
+        value: supabase
+      - key: SUPABASE_STORAGE_BUCKET
+        value: engenharia-arquivos
+      - key: MAX_FILE_SIZE_MB
+        value: "10"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false

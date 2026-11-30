@@ -1,5 +1,8 @@
 # Dependencies
 node_modules/
+.aws/
+.codex/
+.agents/
 
 # Environment variables
 .env
@@ -54,6 +57,7 @@ docs/evidencias/*.png
 
 docs/validacao/backups/
 *.sql
+!prisma/migrations/**/migration.sql
 
 docs/validacao/dados/respostas*.csv
 docs/validacao/dados/observacoes*.csv

@@ -35,14 +35,24 @@ async function criar(dados, engenheiroId) {
     throw new ErroHttp(404, 'Projeto não encontrado.');
   }
 
-  return prisma.diarioObra.create({
-    data: {
-      ...dados,
-      engenheiroId,
-      maoDeObra: dados.maoDeObra ?? Prisma.DbNull,
-      equipamentos: dados.equipamentos ?? Prisma.DbNull,
-    },
-    select: camposDiario,
+  return prisma.$transaction(async db => {
+    if (dados.chaveRequisicao) { const lock = `${engenheiroId}:${dados.chaveRequisicao}`; await db.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${lock}))`; }
+    await db.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${dados.projetoId}))`;
+    if (dados.chaveRequisicao) {
+      const existente = await db.diarioObra.findFirst({ where: { engenheiroId, chaveRequisicao: dados.chaveRequisicao }, select: camposDiario });
+      if (existente) {
+        const assinatura = d => JSON.stringify([d.projetoId, new Date(d.data).getTime(), d.descricao, d.atividade ?? null, d.clima ?? null, d.observacoes ?? null, d.maoDeObra ?? null, d.equipamentos ?? null, [...new Set(d.fotos || [])]]);
+        if (assinatura(existente) !== assinatura(dados)) throw new ErroHttp(409, 'Esta chave já foi usada para outro conteúdo. Atualize a chave e tente novamente.');
+        return existente;
+      }
+    }
+    const caminhos = [...new Set(dados.fotos || [])];
+    if (caminhos.length) {
+      const fotos = await db.arquivo.findMany({ where: { caminho: { in: caminhos }, projetoId: dados.projetoId, tipo: { in: ['jpg', 'jpeg', 'png'] } } });
+      if (fotos.length !== caminhos.length) throw new ErroHttp(400, 'Envie novamente as fotos: algum arquivo expirou ou não pertence ao projeto.');
+      await db.arquivo.updateMany({ where: { id: { in: fotos.map(f => f.id) } }, data: { temporario: false } });
+    }
+    return db.diarioObra.create({ data: { ...dados, fotos: caminhos, engenheiroId, maoDeObra: dados.maoDeObra ?? Prisma.DbNull, equipamentos: dados.equipamentos ?? Prisma.DbNull }, select: camposDiario });
   });
 }
 
@@ -60,8 +70,9 @@ async function listar(engenheiroId, projetoId) {
     },
     select: camposDiario,
     orderBy: [{ data: 'desc' }, { criadoEm: 'desc' }],
-    take: 200,
   });
 }
 
-module.exports = { criar, listar };
+async function listarPaginado(id, filtros) { return require('../lib/listagem').listarPagina('diarios', id, filtros, camposDiario); }
+
+module.exports = { listarPaginado, criar, listar };

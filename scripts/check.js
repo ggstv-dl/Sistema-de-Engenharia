@@ -8,7 +8,7 @@ function listarArquivosJs(pasta) {
   return fs.readdirSync(pasta, { withFileTypes: true }).flatMap((item) => {
     const caminho = path.join(pasta, item.name);
     if (item.isDirectory()) return listarArquivosJs(caminho);
-    return item.name.endsWith('.js') ? [caminho] : [];
+    return /\.(?:cjs|mjs|js)$/.test(item.name) ? [caminho] : [];
   });
 }
 
@@ -16,6 +16,7 @@ const arquivos = [
   ...listarArquivosJs(path.join(raiz, 'src')),
   ...listarArquivosJs(path.join(raiz, 'scripts')),
   path.join(raiz, 'prisma', 'seed.js'),
+  ...listarArquivosJs(path.join(raiz, 'tests')),
 ];
 
 let falhou = false;

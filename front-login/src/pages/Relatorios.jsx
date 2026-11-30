@@ -9,9 +9,6 @@ import {
 } from "../services/relatoriosService";
 import { listarProjetos } from "../services/projetosService";
 import { IconDownload, IconTrash, IconPie } from "../components/icons";
-import "../styles/projetos.css";
-import "../styles/diario.css";
-import "../styles/relatorios.css";
 
 function formatarData(iso) {
   if (!iso) return "—";
@@ -30,8 +27,9 @@ export default function Relatorios() {
   const [projetos, setProjetos] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
+  const [erroProjetos, setErroProjetos] = useState("");
 
-  const [form, setForm] = useState({ tipo: "projetos", projeto: "todos", de: "", ate: "" });
+  const [form, setForm] = useState({ tipo: "projetos", projeto: "todos", de: "", ate: "", formato: "pdf" });
   const [erroForm, setErroForm] = useState("");
   const [gerando, setGerando] = useState(false);
   const [aviso, setAviso] = useState("");
@@ -54,7 +52,7 @@ export default function Relatorios() {
     // Só alimenta o filtro de projeto: se falhar, a página continua funcionando.
     listarProjetos()
       .then(setProjetos)
-      .catch(() => setProjetos([]));
+      .catch(e => setErroProjetos(e.message));
   }, [carregar]);
 
   const mudar = (campo) => (e) => {
@@ -105,7 +103,7 @@ export default function Relatorios() {
     }
   }
 
-  const nomes = [...new Set(projetos.map((p) => p.titulo))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+
 
   return (
     <>
@@ -116,9 +114,11 @@ export default function Relatorios() {
         </div>
       </header>
 
+      {erroProjetos && <p role="alert">Não foi possível carregar os projetos: {erroProjetos}</p>}
       <form className="card rel-form" onSubmit={gerar} noValidate>
         <h2 className="rel-titulo">Gerar novo relatório</h2>
         <div className="rel-campos">
+          {import.meta.env.VITE_USE_MOCK !== 'true' && <div className="field"><label htmlFor="r-formato">Formato</label><select id="r-formato" value={form.formato} onChange={mudar('formato')} disabled={gerando}><option value="pdf">PDF</option><option value="csv">CSV</option></select></div>}
           <div className="field">
             <label htmlFor="r-tipo">Tipo de relatório</label>
             <select id="r-tipo" value={form.tipo} onChange={mudar("tipo")} disabled={gerando}>
@@ -133,9 +133,9 @@ export default function Relatorios() {
             <label htmlFor="r-projeto">Projeto</label>
             <select id="r-projeto" value={form.projeto} onChange={mudar("projeto")} disabled={gerando}>
               <option value="todos">Todos os projetos</option>
-              {nomes.map((n) => (
-                <option key={n} value={n}>
-                  {n}
+              {projetos.map((p) => (
+                <option key={p.id} value={import.meta.env.VITE_USE_MOCK === "true" ? p.titulo : p.id}>
+                  {p.titulo}
                 </option>
               ))}
             </select>
@@ -167,7 +167,7 @@ export default function Relatorios() {
             <IconPie size={18} />
             {gerando ? "Gerando..." : "Gerar relatório"}
           </button>
-          <span className="cell-sub">Deixe as datas em branco para incluir todo o período.</span>
+          <span className="cell-sub">Datas filtram o início do projeto, a data do diário ou a emissão do orçamento. Em branco, incluem todo o período.</span>
         </div>
         {aviso && (
           <p className="cell-sub rel-aviso" role="status">
@@ -198,9 +198,9 @@ export default function Relatorios() {
       {!carregando && !erro && lista.length > 0 && (
         <div className="card table-card">
           <div className="table-wrap">
-            <table className="tabela">
-              <thead>
-                <tr>
+            <table className="tabela tabela-mobile" role="table">
+              <thead role="rowgroup">
+                <tr role="row">
                   <th>Relatório</th>
                   <th>Projeto</th>
                   <th>Período</th>
@@ -211,17 +211,17 @@ export default function Relatorios() {
                   </th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody role="rowgroup">
                 {lista.map((r) => (
-                  <tr key={r.id}>
-                    <td className="orc-projeto">
+                  <tr key={r.id} role="row">
+                    <td className="orc-projeto" role="cell" data-label="Relatório">
                       <strong>{ROTULO_TIPO[r.tipo] ?? r.titulo}</strong>
                     </td>
-                    <td className="orc-projeto">{r.projeto}</td>
-                    <td className="orc-projeto">{periodo(r)}</td>
-                    <td>{formatarData(r.criadoEm)}</td>
-                    <td>{r.formato.toUpperCase()}</td>
-                    <td>
+                    <td className="orc-projeto" role="cell" data-label="Projeto">{r.projeto}</td>
+                    <td className="orc-projeto" role="cell" data-label="Período">{periodo(r)}</td>
+                    <td role="cell" data-label="Gerado em">{formatarData(r.criadoEm)}</td>
+                    <td role="cell" data-label="Formato">{r.formato.toUpperCase()}</td>
+                    <td role="cell" data-label="Ações">
                       <div className="rel-linha-acoes">
                       <button
                         type="button"

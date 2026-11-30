@@ -1,4 +1,5 @@
 node_modules
+.cache
 .git
 .env
 .env.*
@@ -6,3 +7,5 @@ front-login
 docs
 coverage
 npm-debug.log*
+
+uploads

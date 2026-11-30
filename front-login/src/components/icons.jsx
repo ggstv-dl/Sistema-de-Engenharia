@@ -94,6 +94,13 @@ export const IconUserPlus = (p) => (
   </Icon>
 );
 
+export const IconUsers = (p) => (
+  <Icon {...p}>
+    <circle cx="9" cy="8" r="3" />
+    <path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M21 20v-2a6 6 0 0 0-4-5.65" />
+  </Icon>
+);
+
 export const IconAlert = (p) => (
   <Icon {...p}>
     <path d="M12 4l9 16H3z" />
@@ -132,6 +139,10 @@ export const IconClose = (p) => (
   <Icon {...p}>
     <path d="M6 6l12 12M18 6L6 18" />
   </Icon>
+);
+
+export const IconMenu = (p) => (
+  <Icon {...p}><path d="M4 6h16M4 12h16M4 18h16" /></Icon>
 );
 
 export const IconSun = (p) => (

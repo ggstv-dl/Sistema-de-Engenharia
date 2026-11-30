@@ -1,7 +1,8 @@
+const limites = require('../../shared/limites.json');
 const authService = require('../services/authService');
 const ErroHttp = require('../lib/erroHttp');
 
-const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const REGEX_EMAIL = new RegExp(limites.email.pattern);
 
 async function registrar(req, res) {
   const { nome, email, senha } = req.body || {};
@@ -17,15 +18,15 @@ async function registrar(req, res) {
   const nomeNormalizado = nome.trim();
   const emailNormalizado = email.trim().toLowerCase();
 
-  if (nomeNormalizado.length < 2 || nomeNormalizado.length > 100) {
+  if (nomeNormalizado.length < limites.nome.min || nomeNormalizado.length > limites.nome.max) {
     throw new ErroHttp(400, 'O nome deve ter entre 2 e 100 caracteres.');
   }
 
-  if (emailNormalizado.length > 254 || !REGEX_EMAIL.test(emailNormalizado)) {
+  if (emailNormalizado.length > limites.email.max || !REGEX_EMAIL.test(emailNormalizado)) {
     throw new ErroHttp(400, 'Informe um endereço de e-mail válido.');
   }
 
-  if (senha.length < 8 || senha.length > 72) {
+  if (senha.length < limites.senha.min || Buffer.byteLength(senha, 'utf8') > limites.senha.maxBytes) {
     throw new ErroHttp(400, 'A senha deve ter entre 8 e 72 caracteres.');
   }
 

@@ -1,0 +1,43 @@
+.clientes-toolbar .search {
+  width: min(420px, 100%);
+}
+
+.clientes-tabela {
+  min-width: 680px;
+}
+
+.clientes-tabela td:first-child {
+  min-width: 180px;
+  overflow-wrap: anywhere;
+}
+
+.clientes-tabela td:nth-child(2) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.clientes-tabela a {
+  color: var(--text);
+  text-underline-offset: 3px;
+}
+
+.clientes-tabela a:focus-visible,
+.clientes-tabela a:hover {
+  color: var(--muted);
+}
+
+.cliente-acoes {
+  display: flex;
+  gap: 4px;
+}
+
+.cliente-btn-excluir {
+  color: var(--error);
+  border-color: var(--error);
+}
+
+@media (max-width: 560px) {
+  .clientes-toolbar .search {
+    width: 100%;
+  }
+}

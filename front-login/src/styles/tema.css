@@ -1,5 +1,5 @@
 /* Identidade visual Leandro Barros (azul #1A2238, dourado #AF9069, off-white #F2F1E9).
-   Este arquivo é carregado por ÚLTIMO (App.jsx) e só troca cores, fonte e logo.
+   Tokens de cor e identidade visual; a estrutura móvel fica em responsivo.css.
    Para mudar a cara do sistema, mexa aqui. O alto contraste (preto/branco/amarelo)
    continua valendo e não é afetado pelas cores abaixo.
    Dourado só em fundos e linhas: sobre o off-white ele não tem contraste para texto. */
@@ -185,7 +185,7 @@ textarea {
   border-top: 4px solid #af9069;
 }
 
-:root:not([data-contrast="high"]) .tab[aria-selected="true"] {
+:root:not([data-contrast="high"]) .tab[aria-pressed="true"] {
   color: #1a2238;
   background: var(--ouro);
 }
@@ -195,13 +195,16 @@ textarea {
   place-items: start;
 }
 
-@media (max-width: 800px) {
-  /* minmax(0, ...) impede que o menu de abas alargue a página além da tela */
-  .app {
-    grid-template-columns: minmax(0, 1fr);
-  }
 
-  .brand-img {
-    max-width: 150px;
-  }
+/* Preferência independente; alto contraste continua tendo precedência. */
+:root[data-theme="dark"]:not([data-contrast="high"]) {
+  color-scheme: dark;
+  --bg: #111827; --card: #1f2937; --text: #f3f4f6; --muted: #cbd5e1;
+  --primary: #e5c28e; --primary-text: #111827; --border: #64748b;
+  --error: #ffb4ab; --error-bg: #3a1d23;
+  --border-input: #94a3b8; --surface-2: #293548; --tab-bg: #293548;
+  --tab-active-bg: #e5c28e; --tab-active-text: #111827; --focus: #f6cb89;
 }
+:root[data-theme="dark"]:not([data-contrast="high"]) .tabela th { color: var(--text); background: var(--surface-2); }
+:root[data-theme="dark"]:not([data-contrast="high"]) .login-card { background: var(--card); }
+:root[data-theme="dark"]:not([data-contrast="high"]) .logo-img { filter: brightness(0) invert(1); }

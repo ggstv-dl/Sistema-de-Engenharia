@@ -30,6 +30,20 @@ const origens = (process.env.CORS_ORIGIN || 'http://localhost:5173')
 const tamanhoInformado = Number(process.env.MAX_FILE_SIZE_MB);
 const maxFileSizeMb = Number.isFinite(tamanhoInformado) && tamanhoInformado > 0 ? tamanhoInformado : 10;
 const uploadDir = path.resolve(process.cwd(), process.env.UPLOAD_DIR?.trim() || 'uploads');
+const storageDriver = process.env.STORAGE_DRIVER?.trim() || 'local';
+if (!['local', 'supabase'].includes(storageDriver)) throw new Error('STORAGE_DRIVER deve ser local ou supabase.');
+const supabase = {
+  url: process.env.SUPABASE_URL?.trim(),
+  chave: process.env.SUPABASE_SERVICE_ROLE_KEY?.trim(),
+  bucket: process.env.SUPABASE_STORAGE_BUCKET?.trim() || 'engenharia-arquivos',
+};
+if (storageDriver === 'supabase') {
+  let urlValida = false;
+  try { const url = new URL(supabase.url); urlValida = url.protocol === 'https:' && !url.username && !url.password && url.pathname === '/' && !url.search && !url.hash; } catch {}
+  if (!urlValida || !supabase.chave || !/^[a-zA-Z0-9_-]+$/.test(supabase.bucket)) {
+    throw new Error('Configure SUPABASE_URL (HTTPS), SUPABASE_SERVICE_ROLE_KEY e SUPABASE_STORAGE_BUCKET na API.');
+  }
+}
 
 module.exports = {
   ehProducao: process.env.NODE_ENV === 'production',
@@ -39,4 +53,7 @@ module.exports = {
   corsOrigem: origens.length === 1 ? origens[0] : origens,
   uploadDir,
   maxFileSizeMb,
+  storageDriver,
+  supabase,
+  serveFrontend: process.env.SERVE_FRONTEND === 'true',
 };

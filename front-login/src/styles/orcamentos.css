@@ -300,3 +300,13 @@ dialog.modal.modal-xl {
     display: none;
   }
 }
+
+.itens-editor { border: 1px solid var(--border); border-radius: 8px; padding: 12px; min-width: 0; }
+.item-orcamento { display: grid; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+.item-orcamento label { display: grid; gap: 6px; min-width: 0; }
+.item-orcamento input { width: 100%; min-width: 0; }
+.modal-body.form-grid > .itens-editor { margin: 0 0 18px; }
+.itens-editor legend { max-width: 100%; padding-inline: 4px; overflow-wrap: anywhere; }
+.item-orcamento label { margin: 0; }
+.item-orcamento .form-grid { gap: 14px 16px; }
+.item-orcamento .form-grid > span { display: flex; align-items: center; align-self: end; min-height: 52px; }

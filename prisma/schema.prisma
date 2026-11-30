@@ -21,23 +21,44 @@ model Engenheiro {
   atualizadoEm DateTime @updatedAt
 
   // Relations
-  projetos    Projeto[]
-  diariosObra DiarioObra[]
+  projetos         Projeto[]
+  clientesProprios Cliente[]
+  clientesAcesso   ClienteAcesso[]
+  arts             Art[]
+  whatsappEnvios   WhatsappEnvio[]
+  sinapiTabelas    SinapiTabela[]
+  relatorios       Relatorio[]
+  diariosObra      DiarioObra[]
 }
 
 // Clientes
 model Cliente {
-  id       String    @id @default(uuid())
+  id       String          @id @default(uuid())
   nome     String
-  email    String    @unique
+  email    String
   telefone String
-  criadoEm DateTime  @default(now())
+  criadoEm DateTime        @default(now())
   projetos Projeto[]
+  donoId   String?
+  dono     Engenheiro?     @relation(fields: [donoId], references: [id], onDelete: SetNull)
+  acessos  ClienteAcesso[]
+
+  @@index([email])
+}
+
+model ClienteAcesso {
+  clienteId    String
+  engenheiroId String
+  cliente      Cliente    @relation(fields: [clienteId], references: [id], onDelete: Cascade)
+  engenheiro   Engenheiro @relation(fields: [engenheiroId], references: [id], onDelete: Cascade)
+
+  @@id([clienteId, engenheiroId])
+  @@index([engenheiroId])
 }
 
 // Projetos (with Kanban status)
 model Projeto {
-  id           String   @id @default(uuid())
+  id           String    @id @default(uuid())
   titulo       String
   descricao    String?
   status       String // "planejamento", "em_andamento", "concluido", "cancelado"
@@ -46,12 +67,13 @@ model Projeto {
   dataInicio   DateTime?
   clienteId    String
   engenheiroId String?
-  criadoEm     DateTime @default(now())
-  atualizadoEm DateTime @updatedAt
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
 
   // Relations
-  cliente Cliente @relation(fields: [clienteId], references: [id], onDelete: Restrict)
+  cliente     Cliente      @relation(fields: [clienteId], references: [id], onDelete: Restrict)
   engenheiro  Engenheiro?  @relation(fields: [engenheiroId], references: [id], onDelete: SetNull)
+  arts        Art[]
   arquivos    Arquivo[]
   medicoes    Medicao[]
   diariosObra DiarioObra[]
@@ -60,23 +82,26 @@ model Projeto {
 
 // DiarioObra (RF01 - Work Diary)
 model DiarioObra {
-  id           String   @id @default(uuid())
-  data         DateTime
-  descricao    String
-  fotos        String[] // URLs or paths to photos
-  observacoes  String?
-  atividade    String?
-  clima        String?
-  maoDeObra    Json?
-  equipamentos Json?
-  projetoId    String
-  engenheiroId String?
-  criadoEm     DateTime @default(now())
+  id              String   @id @default(uuid())
+  data            DateTime
+  descricao       String
+  fotos           String[] // URLs or paths to photos
+  observacoes     String?
+  atividade       String?
+  clima           String?
+  maoDeObra       Json?
+  equipamentos    Json?
+  projetoId       String
+  engenheiroId    String?
+  criadoEm        DateTime @default(now())
+  chaveRequisicao String?
 
   // Relations
   projeto    Projeto     @relation(fields: [projetoId], references: [id], onDelete: Cascade)
   engenheiro Engenheiro? @relation(fields: [engenheiroId], references: [id], onDelete: SetNull)
   medicoes   Medicao[]
+
+  @@unique([engenheiroId, chaveRequisicao])
 }
 
 // Medicao (Measurements - RF01)
@@ -97,28 +122,140 @@ model Medicao {
 
 // Arquivos (RF04 - Repository with versioning)
 model Arquivo {
-  id        String   @id @default(uuid())
-  nome      String
-  tipo      String // "pdf", "dwg", "rvt"
-  caminho   String // Path or URL to file
-  versao    Int      @default(1)
-  projetoId String
-  criadoEm  DateTime @default(now())
+  arts       Art[]
+  id         String   @id @default(uuid())
+  nome       String
+  tipo       String // "pdf", "dwg", "rvt"
+  caminho    String // Path or URL to file
+  armazenamento String @default("local")
+  versao     Int      @default(1)
+  projetoId  String
+  criadoEm   DateTime @default(now())
+  temporario Boolean  @default(false)
+  loteId     String?
+
+  // Relations
+  projeto Projeto @relation(fields: [projetoId], references: [id], onDelete: Cascade)
+
+  @@unique([projetoId, loteId, nome])
+  @@index([temporario, criadoEm])
+}
+
+// Orcamentos (Budgets - RF05/SINAPI)
+model Orcamento {
+  id             String          @id @default(uuid())
+  nome           String // "Orçamento Básico", "Orçamento Completo", etc
+  descricao      String?
+  valor          Float
+  enviosWhatsapp WhatsappEnvio[]
+  itens          Json            @default("[]")
+  bdi            Decimal         @default(0) @db.Decimal(5, 2)
+  subtotal       Decimal?        @db.Decimal(12, 2)
+  revisao        Int             @default(1)
+  atualizadoEm   DateTime        @default(now()) @updatedAt
+  dataCriacao    DateTime        @default(now())
+  projetoId      String
+  criadoEm       DateTime        @default(now())
 
   // Relations
   projeto Projeto @relation(fields: [projetoId], references: [id], onDelete: Cascade)
 }
 
-// Orcamentos (Budgets - RF05/SINAPI)
-model Orcamento {
-  id          String   @id @default(uuid())
-  nome        String // "Orçamento Básico", "Orçamento Completo", etc
-  descricao   String?
-  valor       Float
-  dataCriacao DateTime @default(now())
-  projetoId   String
-  criadoEm    DateTime @default(now())
+// Instantâneo privado dos dados usados em cada relatório.
+model Relatorio {
+  id           String     @id @default(uuid())
+  engenheiroId String
+  tipo         String
+  titulo       String
+  projeto      String
+  de           String?
+  ate          String?
+  formato      String
+  conteudo     Json
+  criadoEm     DateTime   @default(now())
+  engenheiro   Engenheiro @relation(fields: [engenheiroId], references: [id], onDelete: Cascade)
 
-  // Relations
-  projeto Projeto @relation(fields: [projetoId], references: [id], onDelete: Cascade)
+  @@index([engenheiroId, criadoEm])
+}
+
+model SinapiTabela {
+  id           String       @id @default(uuid())
+  engenheiroId String
+  uf           String
+  competencia  String
+  regime       String
+  fonte        String
+  hash         String
+  criadoEm     DateTime     @default(now())
+  engenheiro   Engenheiro   @relation(fields: [engenheiroId], references: [id], onDelete: Cascade)
+  itens        SinapiItem[]
+
+  @@unique([engenheiroId, uf, competencia, regime, hash])
+  @@index([engenheiroId, criadoEm])
+}
+
+model SinapiItem {
+  id        String       @id @default(uuid())
+  tabelaId  String
+  codigo    String
+  descricao String
+  unidade   String
+  preco     Decimal?     @db.Decimal(12, 2)
+  tabela    SinapiTabela @relation(fields: [tabelaId], references: [id], onDelete: Cascade)
+
+  @@unique([tabelaId, codigo])
+}
+
+model WhatsappEnvio {
+  id           String     @id @default(uuid())
+  engenheiroId String
+  orcamentoId  String?
+  chave        String
+  destinatario String
+  mensagem     String
+  revisao      Int
+  provedorId   String?    @unique
+  status       String     @default("processando")
+  erro         String?
+  criadoEm     DateTime   @default(now())
+  atualizadoEm DateTime   @default(now()) @updatedAt
+  engenheiro   Engenheiro @relation(fields: [engenheiroId], references: [id], onDelete: Cascade)
+  orcamento    Orcamento? @relation(fields: [orcamentoId], references: [id], onDelete: SetNull)
+
+  @@unique([engenheiroId, chave])
+  @@index([engenheiroId, criadoEm])
+}
+
+model WhatsappEvento {
+  id        String   @id
+  status    String
+  timestamp BigInt
+  erro      String?
+  criadoEm  DateTime @default(now())
+}
+
+model Art {
+  id                   String     @id @default(uuid())
+  projetoId            String
+  engenheiroId         String
+  registroProfissional String
+  uf                   String
+  atividade            String
+  objeto               String
+  valorContrato        Decimal    @db.Decimal(12, 2)
+  dataInicio           String
+  dataFim              String?
+  status               String     @default("rascunho")
+  numero               String?
+  dataRegistro         String?
+  anexoId              String?
+  observacoes          String?
+  revisao              Int        @default(1)
+  criadoEm             DateTime   @default(now())
+  atualizadoEm         DateTime   @default(now()) @updatedAt
+  projeto              Projeto    @relation(fields: [projetoId], references: [id], onDelete: Cascade)
+  engenheiro           Engenheiro @relation(fields: [engenheiroId], references: [id], onDelete: Cascade)
+  anexo                Arquivo?   @relation(fields: [anexoId], references: [id], onDelete: Restrict)
+
+  @@index([engenheiroId, criadoEm])
 }

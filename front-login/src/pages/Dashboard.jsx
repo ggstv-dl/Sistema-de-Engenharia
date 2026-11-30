@@ -201,19 +201,20 @@ export default function Dashboard() {
         </div>
 
         <div className="page-actions">
+          <button type="button" className="btn" onClick={carregar} disabled={carregando}>Atualizar</button>
           <button
             type="button"
             className="btn"
             onClick={() => window.print()}
           >
             <IconDownload size={18} />
-            Exportar
+            Imprimir / PDF
           </button>
 
           <button
             type="button"
             className="btn btn-primary"
-            onClick={() => navigate("/projetos")}
+            onClick={() => navigate("/projetos", { state: { novoProjeto: true } })}
           >
             <IconPlus size={18} />
             Novo Projeto
@@ -248,45 +249,16 @@ export default function Dashboard() {
             />
 
             <StatCard
-              titulo="Custo Total (MTD)"
+              titulo="Orçamentos deste mês"
               valor={moeda.format(dados.custoTotal.valor)}
               detalhe={dados.custoTotal.detalhe}
             />
 
-            <StatCard
-              titulo="Eficiência"
-              valor={eficienciaDisponivel ? `${eficiencia}%` : "—"}
-              detalhe={
-                eficienciaDisponivel
-                  ? undefined
-                  : "Indicador ainda não disponível"
-              }
-              icone={IconBolt}
-            >
-              {eficienciaDisponivel && (
-                <div
-                  className="meter"
-                  role="progressbar"
-                  aria-label="Eficiência"
-                  aria-valuenow={Number(eficiencia)}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                >
-                  <span
-                    style={{
-                      width: `${Math.min(
-                        100,
-                        Math.max(0, Number(eficiencia))
-                      )}%`,
-                    }}
-                  />
-                </div>
-              )}
-            </StatCard>
+            {eficienciaDisponivel && <StatCard titulo="Eficiência" valor={`${eficiencia}%`} icone={IconBolt} />}
           </section>
 
-          <div className="panels">
-            <section className="card" aria-labelledby="titulo-progresso">
+          <div className={`panels${dados.progressoObras.length ? "" : " panels-single"}`}>
+            {dados.progressoObras.length > 0 && <section className="card" aria-labelledby="titulo-progresso">
               <h2 id="titulo-progresso" className="panel-title">
                 Progresso das Obras
               </h2>
@@ -307,7 +279,7 @@ export default function Dashboard() {
                   </button>
                 </div>
               )}
-            </section>
+            </section>}
 
             <section className="card" aria-labelledby="titulo-atividades">
               <h2 id="titulo-atividades" className="panel-title">

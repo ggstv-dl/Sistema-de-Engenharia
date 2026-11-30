@@ -4,8 +4,10 @@
   "description": "",
   "main": "src/server.js",
   "scripts": {
-    "dev": "nodemon src/server.js",
+    "dev": "nodemon --watch src src/server.js",
     "start": "node src/server.js",
+    "build:deploy": "node scripts/build-hospedagem.js",
+    "start:deploy": "prisma migrate deploy && node src/server.js",
     "db:migrate": "prisma migrate dev",
     "db:generate": "prisma generate",
     "db:seed": "prisma db seed",
@@ -22,7 +24,9 @@
     "video:legendas": "node scripts/video-legendas.js",
     "video:check": "node scripts/video-check.js",
     "manual:montar": "node scripts/manual-montar.js",
-    "entrega:check": "node scripts/entrega-check.js"
+    "entrega:check": "node scripts/entrega-check.js",
+    "test": "node scripts/testar.js",
+    "test:e2e": "node scripts/testar.js --browser"
   },
   "keywords": [],
   "author": "",
@@ -38,11 +42,13 @@
     "jsonwebtoken": "^9.0.2",
     "morgan": "^1.10.0",
     "multer": "^2.5.0",
+    "pdfkit": "^0.17.2",
     "pg": "^8.23.1",
     "prisma": "^6.19.3"
   },
   "devDependencies": {
-    "nodemon": "^2.0.22"
+    "nodemon": "^2.0.22",
+    "playwright": "^1.65.1"
   },
   "prisma": {
     "seed": "node prisma/seed.js"

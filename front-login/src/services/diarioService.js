@@ -1,3 +1,7 @@
+import { offlineAtivo, enfileirar } from './offlineStore';
+import { otimizarFoto } from "../utils/imagens";
+import { buscarPagina, paginaLocal } from "./paginacao";
+import { matchesSearch } from "../hooks/useFormUX";
 import { ApiError, request } from "./api";
 import { getToken } from "./authService";
 import { montarCorpoRdo, normalizarDiario, resolverUrlArquivo } from "./diarioMapeamento";
@@ -165,7 +169,12 @@ export async function listarDiarios() {
   return lista.map((item) => normalizarDiario(item, URL_BASE_API));
 }
 
-export async function salvarDiario(dados, { fotosEnviadas = new Map(), onProgresso } = {}) {
+export async function salvarDiario(dados, opcoes = {}) {
+  if (!USE_MOCK && !opcoes.ignorarFila && !navigator.onLine && offlineAtivo()) return enfileirar(dados, opcoes);
+  try { return await enviarDiario(dados, opcoes); }
+  catch(e) { if(!USE_MOCK && !opcoes.ignorarFila && e.status===0 && offlineAtivo()) return enfileirar(dados,opcoes); throw e; }
+}
+async function enviarDiario(dados, { fotosEnviadas = new Map(), requisicao = {}, onProgresso } = {}) {
   const fotos = (dados.fotos ?? []).map((foto) => ({
     id: foto.id ?? foto,
     arquivo: foto.file ?? foto,
@@ -203,19 +212,21 @@ export async function salvarDiario(dados, { fotosEnviadas = new Map(), onProgres
 
   for (const [indice, foto] of fotos.entries()) {
     const enviada = fotosEnviadas.get(foto.id);
-    if (enviada?.projetoId === projetoId) {
+    if (enviada?.projetoId === projetoId && enviada.caminho) {
       caminhos.push(enviada.caminho);
       continue;
     }
     onProgresso?.(`Enviando foto ${indice + 1} de ${fotos.length}…`);
+    const tentativa = enviada?.projetoId === projetoId ? enviada : { projetoId, loteId: crypto.randomUUID() };
+    fotosEnviadas.set(foto.id, tentativa);
     const form = new FormData();
-    form.append("arquivo", foto.arquivo);
+    form.append("arquivo", dados.otimizarFotos === false ? foto.arquivo : await otimizarFoto(foto.arquivo));
     try {
-      const arquivo = await request(ARQUIVOS_PATH(projetoId), { method: "POST", body: form, token });
+      const arquivo = await request(`${ARQUIVOS_PATH(projetoId)}?temporario=true&loteId=${tentativa.loteId}`, { method: "POST", body: form, token });
       if (typeof arquivo?.caminho !== "string" || !arquivo.caminho.startsWith("/uploads/")) {
         throw new ApiError("O servidor não devolveu o caminho da foto.", 502);
       }
-      fotosEnviadas.set(foto.id, { projetoId, caminho: arquivo.caminho });
+      fotosEnviadas.set(foto.id, { ...tentativa, caminho: arquivo.caminho });
       caminhos.push(arquivo.caminho);
     } catch (err) {
       throw new ApiError(`Falha ao enviar a foto ${foto.arquivo.name}: ${err.message}`, err.status ?? 0);
@@ -223,5 +234,25 @@ export async function salvarDiario(dados, { fotosEnviadas = new Map(), onProgres
   }
 
   onProgresso?.("Salvando registro…");
-  return request(SYNC_PATH, { method: "POST", body: montarCorpoRdo(dados, caminhos), token });
+  const body = montarCorpoRdo(dados, caminhos);
+  const fingerprint = JSON.stringify(body);
+  if (requisicao.fingerprint !== fingerprint) { requisicao.fingerprint = fingerprint; if (!requisicao.fixa) requisicao.chave = crypto.randomUUID(); }
+  return request(SYNC_PATH, { method: "POST", body, token, headers: { 'X-Idempotency-Key': requisicao.chave } });
+}
+
+export async function listarDiariosPaginados(filtros, signal) {
+  if (!USE_MOCK) return buscarPagina('/api/diarios', filtros, (v) => normalizarDiario(v, URL_BASE_API), signal);
+  const todos = await listarDiarios();
+  const lista = todos.filter(item => matchesSearch(filtros.busca || '', ...Object.values(item).filter(v => typeof v === 'string'))
+    && (!filtros.status || item.status === filtros.status)
+    && (!filtros.prioridade || item.prioridade === filtros.prioridade)
+    && (!filtros.engenheiro || item.engenheiro === filtros.engenheiro)
+    && (!filtros.projetoId || String(item.projetoId) === String(filtros.projetoId))
+    && (!filtros.de || item.data >= filtros.de) && (!filtros.ate || item.data <= filtros.ate));
+  if (filtros.ordem === 'nome') lista.sort((a,b) => (a.titulo || a.nome).localeCompare(b.titulo || b.nome, 'pt-BR'));
+  if (filtros.ordem === 'data') lista.sort((a,b) => (b.dataInicio || '').localeCompare(a.dataInicio || ''));
+  if (filtros.ordem === 'prioridade') { const peso = { alta: 0, media: 1, baixa: 2 }; lista.sort((a,b) => peso[a.prioridade] - peso[b.prioridade]); }
+  const resultado = paginaLocal(lista, filtros);
+  resultado.totalGeral = todos.length;
+  return resultado;
 }

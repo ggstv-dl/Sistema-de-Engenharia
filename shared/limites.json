@@ -1,0 +1,8 @@
+{
+  "nome": { "min": 2, "max": 100 },
+  "email": { "max": 254, "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" },
+  "telefone": { "min": 10, "max": 13 },
+  "senha": { "min": 8, "maxBytes": 72 },
+  "titulo": { "min": 3, "max": 150 },
+  "localizacao": { "max": 200 }
+}

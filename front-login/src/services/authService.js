@@ -35,6 +35,7 @@ function saveSession(data) {
   localStorage.setItem(TOKEN_KEY, token);
   const user = extractUser(data);
   if (user) localStorage.setItem(USER_KEY, JSON.stringify(user));
+  window.dispatchEvent(new Event("se-session"));
   return data;
 }
 

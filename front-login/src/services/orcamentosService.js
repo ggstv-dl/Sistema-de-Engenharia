@@ -1,3 +1,5 @@
+import { buscarPagina, paginaLocal } from "./paginacao";
+import { matchesSearch } from "../hooks/useFormUX";
 import { ApiError, request } from "./api";
 import { getToken } from "./authService";
 import { montarCorpoOrcamento, normalizarOrcamento } from "./orcamentoMapeamento";
@@ -200,15 +202,14 @@ export async function salvarOrcamento(dados) {
     gravar(lista);
     return normalizar(salvo);
   }
-  if (dados.id) {
-    throw new ApiError("A edição de orçamentos não está disponível.", 405);
-  }
   if (typeof dados.projetoId !== "string" || !dados.projetoId.trim()) {
     throw new ApiError("Selecione um projeto para criar o orçamento.", 400);
   }
-  const corpo = montarCorpoOrcamento(dados);
-  const resp = await request(`/api/projetos/${encodeURIComponent(dados.projetoId.trim())}/orcamentos`, {
-    method: "POST",
+  const corpo = dados.itens?.length
+    ? { nome: dados.nome, descricao: dados.descricao, itens: dados.itens, bdi: dados.bdi, revisao: dados.revisao }
+    : { ...montarCorpoOrcamento(dados), itens: [], bdi: 0, revisao: dados.revisao };
+  const resp = await request(dados.id ? `/api/orcamentos/${dados.id}` : `/api/projetos/${encodeURIComponent(dados.projetoId.trim())}/orcamentos`, {
+    method: dados.id ? "PUT" : "POST",
     body: corpo,
     token: getToken(),
   });
@@ -227,4 +228,28 @@ export async function enviarWhatsapp(orc, mensagem) {
     return;
   }
   throw new ApiError("Use o link do WhatsApp para enviar ao cliente.", 400);
+}
+
+export async function listarOrcamentosPaginados(filtros, signal) {
+  if (!USE_MOCK) return buscarPagina('/api/orcamentos', filtros, normalizarOrcamento, signal);
+  const todos = await listarOrcamentos();
+  const lista = todos.filter(item => matchesSearch(filtros.busca || '', ...Object.values(item).filter(v => typeof v === 'string'))
+    && (!filtros.status || item.status === filtros.status)
+    && (!filtros.prioridade || item.prioridade === filtros.prioridade)
+    && (!filtros.engenheiro || item.engenheiro === filtros.engenheiro)
+    && (!filtros.projetoId || String(item.projetoId) === String(filtros.projetoId))
+    && (!filtros.de || item.data >= filtros.de) && (!filtros.ate || item.data <= filtros.ate));
+  if (filtros.ordem === 'nome') lista.sort((a,b) => (a.titulo || a.nome).localeCompare(b.titulo || b.nome, 'pt-BR'));
+  if (filtros.ordem === 'data') lista.sort((a,b) => (b.dataInicio || '').localeCompare(a.dataInicio || ''));
+  if (filtros.ordem === 'prioridade') { const peso = { alta: 0, media: 1, baixa: 2 }; lista.sort((a,b) => peso[a.prioridade] - peso[b.prioridade]); }
+  if (filtros.ordem === 'maior') lista.sort((a,b) => totais(b).total - totais(a).total);
+  if (filtros.ordem === 'menor') lista.sort((a,b) => totais(a).total - totais(b).total);
+  const resultado = paginaLocal(lista, filtros);
+  resultado.soma = lista.reduce((s,o) => s + totais(o).total, 0);
+  resultado.totalGeral = todos.length;
+  return resultado;
+}
+
+export async function excluirOrcamento(o) {
+  await request(`/api/orcamentos/${o.id}?revisao=${o.revisao}`, { method: 'DELETE', token: getToken() });
 }

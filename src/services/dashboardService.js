@@ -72,7 +72,7 @@ async function obterResumo(engenheiroId) {
     },
     diariosPendentes: {
       valor: totalDiarios,
-      detalhe: 'Total de diários registrados; pendências não modeladas',
+      detalhe: 'Total de diários registrados',
     },
     custoTotal: {
       valor: custoMes._sum.valor ?? 0,

@@ -45,36 +45,38 @@ As linhas incluíram comentários e espaços em branco, conforme o recorte de ar
 
 ### 27.1 Método
 
-Foi elaborado um protocolo para participação de um engenheiro autônomo, parceiro do projeto, preservado de forma anônima. O roteiro previu tarefas com dados fictícios, observação e questionário opcional, sem coleta de identificação. A preparação contemplou localizar uma obra, alterar sua situação, registrar visita com fotos, criar orçamento e preparar uma mensagem ao cliente fictício.
+O grupo preparou um protocolo para um engenheiro civil autônomo, parceiro do projeto, com tarefas fictícias, observação e questionário opcional. O roteiro previa localizar uma obra, alterar sua situação, registrar visita com fotos, criar orçamento e preparar mensagem ao cliente. A sessão foi planejada para até 30 minutos em 18/11/2026, com alternativa remota por vídeo.
 
-A atividade foi planejada para até 30 minutos, na data de 18/11/2026. Foram preparados consentimento, convite, ficha de observação e alternativa remota por vídeo. Essa alternativa foi diferenciada do teste prático, pois assistir a uma demonstração não comprovaria execução independente das tarefas. O questionário contemplou oito afirmações em escala de 1 a 5 e recomendação de 0 a 10.
+Posteriormente, o grupo recebeu uma resposta real exportada do formulário, registrada em 28/11/2026. A equipe confirmou que o parceiro usou diretamente o sistema antes de responder. A data de preenchimento não comprovou a data do teste nem a execução do roteiro completo. O formulário exportado reuniu três perguntas de perfil, oito afirmações de 1 a 5 e quatro abertas; a pergunta adicional de recomendação de 0 a 10, prevista no questionário original, não constou da exportação. A consolidação anônima e a referência do formulário estão em docs/validacao/resultados.md.
 
 ### 27.2 Resultados
 
-VALIDAÇÃO NÃO DOCUMENTADA NO REPOSITÓRIO. O arquivo destinado aos resultados permaneceu como guia de processamento, com exemplos expressamente fictícios. Assim, não foi possível confirmar realização, formato efetivo, quantidade de participantes, tempos ou respostas reais.
+Foi analisada uma resposta do parceiro, que informou trabalhar com construção civil há menos de um ano, controlar o diário por planilha e usar celular na obra. Os resultados abaixo são notas individuais, sem médias ou percentuais de uma amostra de uma pessoa.
 
-Tabela 13 - Situação das evidências da validação
+Tabela 13 - Respostas individuais da validação com o parceiro
 
-| Informação | Situação documental |
+| Afirmação | Nota de 1 a 5 |
 |---|---|
-| Formato e data efetivos | [preencher: formato e data efetivos da validação] |
-| Participantes | [preencher: quantidade efetiva de participantes] |
-| Conclusão e tempo de cada tarefa | [preencher: resultados reais das tarefas] |
-| Escalas e recomendação | [preencher: respostas reais e contagens brutas] |
-| Pontos fortes, dificuldades e pedidos | [preencher: síntese anônima dos relatos reais] |
-| Documentação existente | Kit, roteiro, questionário, modelos de coleta e exemplos de processamento |
+| Consigo usar o sistema sem ajuda | 4 |
+| Registrar o diário é mais rápido do que no método atual | 5 |
+| As telas são claras e fáceis de entender | 4 |
+| Confio nas informações mostradas | 4 |
+| Preparar a mensagem do orçamento é prático | 4 |
+| É fácil aprender a usar | 4 |
+| Eu usaria na minha rotina | 5 |
+| Eu recomendaria a colegas | 4 |
 
-Não foram aproveitadas médias, porcentagens ou frases dos exemplos como manifestações do parceiro. Também não foi produzida citação atribuída ao participante. Na ausência de respostas, não se declarou aprovação, satisfação, economia de tempo ou intenção de adoção.
+O grupo conferiu oito notas válidas: seis notas 4 e duas notas 5. Nas respostas abertas, o parceiro valorizou o visual, a simplicidade e a adequação do design à sua marca. Na dificuldade, mencionou funcionalidades e desfazer alterações, sem especificar a operação ou o comportamento esperado. Como necessidade futura, solicitou geração de ART com seleção de modelo da cidade ou do estado. O comentário livre ficou vazio.
+
+A nota de recomendação foi 4 na afirmação de 1 a 5; não foi transformada em nota de 0 a 10 ou índice de recomendação. Não foram atribuídas ao parceiro frases dos exemplos fictícios do repositório.
 
 ### 27.3 O que a validação mostrou
 
-O material encontrado mostrou a preparação da avaliação, não seus resultados. O roteiro estabeleceu critérios para distinguir conclusão independente, ajuda e interrupção. A documentação separou opiniões sobre vídeo de execução prática. Entretanto, o repositório não forneceu dados para concluir que o parceiro realizou ou aprovou as tarefas.
+As respostas indicaram percepção favorável de clareza, aprendizagem, confiança e praticidade, além de intenção de uso. A rapidez recebeu nota 5 em comparação declarada com o método atual, mas não houve medição de tempo disponível. O grupo registrou dois temas para aprofundamento: entender a expectativa de desfazer alterações e avaliar o pedido de ART. O primeiro exige esclarecimento; o segundo amplia o escopo e não foi tratado como correção já executada.
 
 ### 27.4 Limitações do estudo
 
-A principal limitação foi a ausência de registros reais processados e da lista priorizada de melhorias. A data prevista não foi tomada como data de realização, e a existência de arquivos de exemplo não foi interpretada como número de participantes. Ficaram impossibilitadas análises comparativas entre método anterior e sistema, bem como generalizações para outros profissionais.
-
-Caso os registros sejam disponibilizados, a consolidação deverá preservar o anonimato e distinguir cada modalidade de avaliação. Para participação reduzida, deverão ser apresentados valores brutos, sem porcentagens. As tarefas não tentadas e as respostas em branco deverão permanecer identificadas como ausências, sem atribuição artificial de sucesso ou nota.
+Uma resposta após uso direto não permite generalizar para outros profissionais nem concluir adoção efetiva. Não foi entregue ficha de conclusão, ajuda ou tempos de T1–T5; assim, não se afirmou execução independente de cada tarefa, funcionamento das fotos ou entrega de mensagem. A data do teste, sua duração, o dispositivo e a versão usada não foram informados. Os rótulos da escala foram interpretados conforme o questionário documentado, sem verificação da configuração on-line. Permaneceram distintos o autorrelato do parceiro, a inspeção do código e os testes técnicos ainda pendentes.
 
 ## 28 RESULTADOS OBTIDOS
 
@@ -123,7 +125,7 @@ O registro de melhorias consolidou alterações anteriores e explicitou que não
 
 ### 29.2 Relação com a validação
 
-Não foi localizada evidência que permitisse atribuir essas alterações a respostas reais da validação. Após a data planejada da sessão, os commits de implementação encontrados na base corresponderam aos geradores de legendas e de manual. Não foram apresentados como correções solicitadas pelo participante. A vinculação entre achado, decisão e mudança permaneceu dependente da recuperação dos registros originais.
+A resposta recebida em 28/11/2026 permitiu relacionar os relatos a necessidades de controle das alterações e geração de ART. Entretanto, as melhorias da Tabela 14 antecederam esse retorno e não foram atribuídas a ele. O pedido sobre desfazer alterações ainda exigiu detalhamento, e a geração de ART permaneceu uma demanda futura. Esta atualização consolidou a documentação, sem implementar mudanças de produto ou declarar esses pedidos atendidos.
 
 ## 30 DIFICULDADES E SOLUÇÕES CONSOLIDADAS
 
@@ -136,15 +138,15 @@ Tabela 15 - Dificuldades, encaminhamentos e limites
 | Fotos sem conteúdo disponível | Envio físico antes do registro e consulta posterior | Referências antigas não garantiram existência da imagem |
 | Integração oficial de comunicação ausente | Preparação da mensagem por link e opção de cópia | Confirmação externa; sem garantia de entrega |
 | Impedimento de conexão nos testes | Registro do diagnóstico e separação dos testes locais | Aprovação integrada permaneceu pendente |
-| Ausência de dados da avaliação e do documento anterior | Lacunas explícitas e recuperação documental | Não foram inventados resultados ou enunciados de requisitos |
+| Evidência de avaliação limitada e documento anterior ausente | Consolidação de uma resposta real e manutenção das lacunas restantes | Autorrelato não substituiu tempos de tarefas, testes técnicos ou enunciados dos requisitos |
 
 A consolidação também identificou limites de operação e segurança. Os arquivos enviados permaneceram públicos para quem conhecesse seus endereços, e o ambiente conteinerizado documentado não apresentou volume persistente para uploads. O abandono do formulário após um envio não removeu automaticamente o arquivo. Esses pontos não foram descritos como resolvidos, mas como condições para revisão posterior.
 
-A inexistência da auditoria formal de UX impediu contar achados por gravidade ou relacionar correções a identificadores dessa auditoria. Da mesma forma, a ausência da Tabela 07 impediu reclassificar os requisitos originais. Apenas a regra RN04 encontrou enunciado explícito no contrato local, relacionado ao incremento de versão; sua equivalência integral à redação anterior ainda exigiu conferência.
+A auditoria estática posterior de UI e UX registrou 17 achados: três de gravidade alta, nove média e cinco baixa. Seus IDs não foram convertidos em falhas observadas pelo parceiro nem em correções realizadas. A ausência da Tabela 07 continuou impedindo reclassificar os requisitos originais; apenas RN04 possuía enunciado local, ainda sujeito à conferência com a redação anterior.
 
 ## 31 CONSIDERAÇÕES FINAIS
 
-O trabalho resultou em código, documentação de contrato, automação de verificação e materiais de preparação para apresentação e uso. Foram implementados fluxos de projetos, diário com fotos, arquivos versionados e orçamento básico. Entretanto, os resultados disponíveis não autorizaram concluir aprovação pelo parceiro, operação sem conexão, integração SINAPI ou geração automática de documentos orçamentários.
+O trabalho resultou em código, documentação de contrato, automação de verificação e materiais de preparação para apresentação e uso. Foram implementados fluxos de projetos, diário com fotos, arquivos versionados e orçamento básico. O parceiro apresentou opiniões favoráveis após uso direto e indicou necessidades a aprofundar. Esse retorno não constituiu homologação integral, nem demonstrou operação sem conexão, integração SINAPI, geração automática de documentos orçamentários ou ART.
 
 Tabela 16 - Situação dos entregáveis e pendências finais
 
@@ -156,11 +158,11 @@ Tabela 16 - Situação dos entregáveis e pendências finais
 | Vídeo | Roteiro e legendas versionados; mídia apenas local, sem áudio | Narração, conferência e publicação |
 | Pitch e publicação | Não localizados | Produção e disponibilização dos links |
 
-A contribuição demonstrável foi a organização de fluxos e evidências que permitiram separar implementação, preparação e comprovação. A conclusão documental permaneceu condicionada à obtenção dos registros da avaliação, à revisão dos requisitos e à execução integrada em ambiente disponível. Essas pendências foram registradas sem substituir ausência de evidência por avaliação favorável.
+A contribuição demonstrável foi a organização de fluxos e evidências que permitiram separar implementação, preparação e comprovação. A resposta real passou a compor a evidência da avaliação, enquanto observações e tempos por tarefa permaneceram ausentes. A conclusão documental continuou condicionada à revisão dos requisitos e aos testes integrados, sem substituir essas verificações pela opinião favorável de um parceiro.
 
 ## REGISTRO DA VERSÃO 4.0
 
-- Alteração: inclusão das seções 26 a 31, com evolução, validação planejada, resultados técnicos, melhorias, dificuldades e considerações finais.
+- Alteração: inclusão das seções 26 a 31, com evolução, validação exploratória com uma resposta real, resultados técnicos, melhorias, dificuldades e considerações finais. Atualização documental da validação em 28/11/2026.
 - Responsáveis e aprovação: [preencher: responsáveis e aprovação da versão final].
 - Data de fechamento: [preencher: data de fechamento da versão final].
 - A reprodução do formato do histórico da versão anterior depende da recuperação desse documento.
@@ -168,6 +170,7 @@ A contribuição demonstrável foi a organização de fluxos e evidências que p
 ## ACRÉSCIMOS AO APÊNDICE
 
 - Repositório: https://github.com/ggstv-dl/Sistema-de-Engenharia.
+- Validação: docs/validacao/resultados.md, com notas individuais, relatos anônimos, limites e referência do formulário; CSV original mantido fora do repositório.
 - Tag v1.0: [preencher: referência de versão publicada]; nenhuma tag local foi encontrada.
 - Vídeo de demonstração publicado: [preencher: link do vídeo narrado e revisado].
 - Manual do usuário: docs/manual/manual-usuario.md; PDF final: [preencher: referência do manual PDF concluído].
@@ -179,13 +182,13 @@ A contribuição demonstrável foi a organização de fluxos e evidências que p
 - Seção 16: confrontar as decisões originais com o escopo efetivamente implementado e os recursos adiados.
 - Seções 18 e 24: atualizar orçamento básico, seleção de cliente e fotos pela tela, sem classificá-los como SINAPI ou geração automática de PDF.
 - Seções 18 e 24: distinguir abertura da mensagem no WhatsApp de integração oficial e confirmação de entrega.
-- Seção 25: registrar os novos materiais e manter a validação como planejada enquanto não houver resultados reais documentados.
+- Seção 25: incorporar a resposta real de 28/11/2026 e o uso direto confirmado pela equipe; manter ausentes os tempos e a conclusão por tarefa não registrados.
 
 ## LISTAS
 
 - Tabela 11 - Linha do tempo da evolução do projeto
 - Tabela 12 - Dimensão do código e das verificações
-- Tabela 13 - Situação das evidências da validação
+- Tabela 13 - Respostas individuais da validação com o parceiro
 - Tabela 14 - Melhorias identificadas e sua origem
 - Tabela 15 - Dificuldades, encaminhamentos e limites
 - Tabela 16 - Situação dos entregáveis e pendências finais

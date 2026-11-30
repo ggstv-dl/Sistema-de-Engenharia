@@ -1,5 +1,6 @@
 const prisma = require('../lib/prisma');
 const ErroHttp = require('../lib/erroHttp');
+const clientesService = require('./clientesService');
 
 const camposProjeto = {
   id: true,
@@ -28,15 +29,8 @@ async function listar(engenheiroId) {
   });
 }
 
-async function verificarCliente(clienteId) {
-  const cliente = await prisma.cliente.findUnique({
-    where: { id: clienteId },
-    select: { id: true },
-  });
-
-  if (!cliente) {
-    throw new ErroHttp(404, 'Cliente não encontrado.');
-  }
+async function verificarCliente(clienteId, engenheiroId) {
+  await clientesService.obter(clienteId, engenheiroId);
 }
 
 /**
@@ -47,7 +41,7 @@ async function verificarCliente(clienteId) {
  * @throws {ErroHttp} 404 se o cliente não existir
  */
 async function criar(dados, engenheiroId) {
-  await verificarCliente(dados.clienteId);
+  await verificarCliente(dados.clienteId, engenheiroId);
 
   return prisma.projeto.create({
     data: { ...dados, engenheiroId },
@@ -74,7 +68,7 @@ async function atualizar(id, dados, engenheiroId) {
   }
 
   if (dados.clienteId !== undefined) {
-    await verificarCliente(dados.clienteId);
+    await verificarCliente(dados.clienteId, engenheiroId);
   }
 
   return prisma.projeto.update({
@@ -84,4 +78,6 @@ async function atualizar(id, dados, engenheiroId) {
   });
 }
 
-module.exports = { listar, criar, atualizar };
+async function listarPaginado(id, filtros) { return require('../lib/listagem').listarPagina('projetos', id, filtros, camposProjeto); }
+
+module.exports = { listarPaginado, listar, criar, atualizar };

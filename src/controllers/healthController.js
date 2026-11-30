@@ -1,6 +1,7 @@
 const healthService = require('../services/healthService');
 
-function raiz(req, res) {
+function raiz(req, res, next) {
+  if (require('../config/env').serveFrontend) return next();
   res.json({
     mensagem: 'API do CRM de Engenharia Civil',
     status: 'online',

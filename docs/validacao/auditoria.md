@@ -8,7 +8,11 @@ Em 16/11/2026, o grupo reuniu a documentação do projeto e analisou as funciona
 - [Consentimento oral](consentimento.md)
 - [Alternativa remota](plano-b-remoto.md)
 - [Retrospectiva da demo — modelo em branco](retrospectiva-demo.md)
-- [Resumo de resultados e exemplos fictícios](resultados.md)
+- [Resposta real consolidada, limites e guia de exemplos fictícios](resultados.md)
+
+## Atualização documental — 28/11/2026
+
+Após a preparação abaixo, o grupo recebeu uma resposta real do parceiro e a confirmação de uso direto do sistema. As notas e os relatos estão em [resultados.md](resultados.md). A preparação de 16/11 e a data prevista de 18/11 são históricas; não foram usadas para presumir data, duração, conclusão ou tempo de tarefas da avaliação recebida.
 
 ## Levantamento técnico realizado pelo grupo
 

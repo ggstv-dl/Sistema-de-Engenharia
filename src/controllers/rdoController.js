@@ -92,7 +92,10 @@ async function sincronizar(req, res) {
     throw new ErroHttp(400, 'descricao deve ter entre 3 e 5000 caracteres.');
   }
 
+  const chaveRequisicao = req.get('X-Idempotency-Key');
+  if (chaveRequisicao && !/^[a-zA-Z0-9-]{16,100}$/.test(chaveRequisicao)) throw new ErroHttp(400, 'Chave de requisição inválida.');
   const dados = {
+    chaveRequisicao: chaveRequisicao || null,
     projetoId: projetoId.trim(),
     data: validarData(data),
     descricao: descricao.trim(),

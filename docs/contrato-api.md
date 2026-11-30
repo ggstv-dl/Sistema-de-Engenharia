@@ -1,14 +1,14 @@
 # Contrato da API do MVP
 
-Este documento descreve o comportamento implementado; funcionalidades futuras estão identificadas nas seções correspondentes. Auth, raiz, health, dashboard, clientes, projetos (listar, criar e editar), sync do RDO, listagem de diários, arquivos (upload versionado e listagem) e orçamentos já existem. WhatsApp continua respondendo **501** após autenticação, conforme a seção de funcionalidades previstas.
+Este documento descreve a API implementada, incluindo orçamentos com itens/BDI, relatórios reais, SINAPI importado, integração WhatsApp e fichas auxiliares de ART. Configuração e dependências externas estão em [modulos.md](modulos.md).
 
 ## Regras gerais
 
 - Todas as rotas exigem `Authorization: Bearer <token>`, exceto `GET /`, `GET /api/health`, `POST /api/auth/registro` e `POST /api/auth/login`.
-- No MVP, `GET /uploads/<uuid>.<ext>` é público, protegido pelo nome aleatório. Retorna `Cross-Origin-Resource-Policy: cross-origin`; JPG/JPEG/PNG ficam inline e os demais arquivos são baixados como attachment.
+- `GET /uploads/<uuid>.<ext>` exige Bearer e propriedade do projeto. Responde 401 sem token, 404 para arquivo inacessível/ausente, Cache-Control: private, no-store; imagens são inline e documentos são attachment.
 - JSON em requisições e respostas, exceto upload multipart. Erros: `{ "message": "..." }`. Datas em ISO 8601; campos seguem `schema.prisma`. `?` indica entrada opcional; campos opcionais do banco podem retornar `null`.
 - Rotas protegidas: **401** se o token estiver ausente, inválido ou expirado. Dados inválidos: **400**; falhas internas: **500**, com mensagem genérica. Erros específicos constam abaixo.
-- Um projeto só pode ser lido ou alterado se `projeto.engenheiroId === token.sub`. Projeto inexistente ou de outro engenheiro: **404**, inclusive em operações implementadas de arquivos e criação de diários. A rota stub de WhatsApp não consulta propriedade; após autenticação retorna 501. Listagens filtram pelo dono.
+- Um projeto só pode ser lido ou alterado se `projeto.engenheiroId === token.sub`. Projeto inexistente ou de outro engenheiro: **404**, inclusive em operações implementadas de arquivos e criação de diários. Envios de WhatsApp também conferem a propriedade e a revisão do orçamento. Listagens filtram pelo dono.
 - IDs, vínculos, versões e datas de criação são definidos pelo servidor. Não aceitar `engenheiroId` do corpo como autorização.
 
 ## Rotas existentes de suporte
@@ -30,16 +30,20 @@ O health tem atualmente a exceção de formato 503 indicada na tabela; os erros 
 | `POST /api/auth/registro` | Pública | `{nome, email, senha}` | **201** `{message: "Cadastro realizado com sucesso.", usuario}` | **400** entradas inválidas; **409** e-mail já cadastrado; **500** |
 | `POST /api/auth/login` | Pública | `{email, senha}` | **200** `{message: "Login realizado com sucesso.", token, usuario}` | **400** e-mail/senha ausentes ou inválidos; **401** credenciais incorretas; **500** |
 
-No registro, `nome` é string de 2 a 100 caracteres após trim; `email` tem formato válido e até 254 caracteres; `senha` tem 8 a 72 caracteres. E-mail é normalizado com trim e minúsculas. No login, e-mail e senha devem ser strings não vazias; não se reaplica o tamanho mínimo do registro.
+No registro, `nome` é string de 2 a 100 caracteres após trim; `email` tem formato válido e até 254 caracteres; `senha` tem ao menos 8 caracteres e no máximo 72 bytes UTF-8. E-mail é normalizado com trim e minúsculas. No login, e-mail e senha devem ser strings não vazias; não se reaplica o tamanho mínimo do registro.
 
 ## Clientes
 
-Cliente criado: `{id, nome, email, telefone, criadoEm}`. Na listagem, cada item contém somente `{id, nome, email, telefone}`; `criadoEm` não é selecionado. O schema não vincula clientes a um engenheiro; a restrição de propriedade aplica-se aos projetos.
+Clientes são retornados como `{id, nome, email, telefone, compartilhado}` no cadastro, edição e listagem; `criadoEm` permanece no banco e não é selecionado. ClienteAcesso vincula a carteira aos engenheiros autorizados. Clientes novos são privados; compartilhamentos legados são indicados por compartilhado: true.
 
 | Método e rota | Autenticação | Corpo | Sucesso | Erros |
 |---|---|---|---|---|
-| `GET /api/clientes` | Bearer | Nenhum | **200** lista de `{id, nome, email, telefone}` | 401, 500 |
+| `GET /api/clientes` | Bearer | Nenhum | **200** lista de `{id, nome, email, telefone, compartilhado}` | 401, 500 |
 | `POST /api/clientes` | Bearer | `{nome, email, telefone}` | **201** cliente criado | **400** dados inválidos; **409** e-mail já cadastrado; 401, 500 |
+| `PUT /api/clientes/:id` | Bearer | `{nome, email, telefone}` | **200** cliente atualizado | **400** dados inválidos; **404** cliente inexistente; **409** e-mail já cadastrado; 401, 500 |
+| `DELETE /api/clientes/:id` | Bearer | Nenhum | **204** sem corpo | **404** cliente inexistente; **409** cliente com projetos vinculados; 401, 500 |
+
+A edição usa as mesmas regras de validação e normalização do cadastro e exige os três campos. As operações verificam o acesso à carteira e retornam 404 para cliente inacessível. E-mails são únicos dentro de cada carteira acessível; o mesmo e-mail pode existir em carteiras independentes. Clientes compartilhados legados não podem ser excluídos pela API. A exclusão não remove projetos: o banco impede excluir clientes que possuam projetos vinculados.
 
 No cadastro, `nome` tem de 2 a 100 caracteres após trim; `email` é normalizado com trim e minúsculas, deve ter formato válido e até 254 caracteres. `telefone` é obrigatório, deve ser string e conter de 10 a 13 dígitos; a formatação informada é preservada após trim.
 
@@ -78,7 +82,7 @@ Diário retornado: `{id, projetoId, data, atividade, clima, descricao, observaco
 | Método e rota | Autenticação | Corpo | Sucesso | Erros |
 |---|---|---|---|---|
 | `POST /api/rdo/sync` | Bearer | `{projetoId, data, atividade?, descricao, observacoes?, clima?, maoDeObra?: [{funcao, qtd}], equipamentos?: [{nome, qtd}], fotos?: string[]}` | **201** diário no formato acima; `engenheiroId = token.sub`; fotos omitidas resultam em `[]` | **400** dados/data/listas inválidos; **404** projeto inacessível; 401, 500 |
-| `GET /api/diarios` | Bearer | Nenhum; query opcional `?projetoId=<id>` | **200** até 200 diários do engenheiro logado no formato acima, ordenados por `data` decrescente e depois `criadoEm` decrescente | **400** query `projetoId` vazia ou de tipo inválido; 401, 500 |
+| `GET /api/diarios` | Bearer | Nenhum; query opcional `?projetoId=<id>` | **200** diários do engenheiro logado no formato acima, ordenados por `data` decrescente e depois `criadoEm` decrescente | **400** query `projetoId` vazia ou de tipo inválido; 401, 500 |
 
 O filtro `projetoId` sempre mantém o dono do diário e do projeto. Projeto inexistente ou de outro engenheiro retorna **200** `[]` nessa listagem, sem expor sua existência; isso é uma exceção à regra geral de **404** para operações vinculadas a um projeto.
 
@@ -86,48 +90,72 @@ No sync, `projetoId` deve ser uma string não vazia; `descricao`, após trim, de
 
 `data` deve ser ISO 8601 válida e não pode ultrapassar o fim do dia atual no fuso do servidor. Datas sem horário são interpretadas à meia-noite nesse fuso; timestamps respeitam o offset informado. Data futura responde **400** `{message: "A data do diário não pode ser futura."}`.
 
-`fotos` contém até 10 caminhos de até 255 caracteres, começando com `/uploads/` e sem `..`. O sync valida o formato dos caminhos, sem verificar a existência física dos arquivos. `maoDeObra` e `equipamentos` aceitam até 30 objetos cada; `funcao`/`nome`, após trim, devem ter de 1 a 60 caracteres, e `qtd` deve ser um inteiro de 1 a 1000. Erros de validação identificam o campo inválido.
+`fotos` contém até 10 caminhos de até 255 caracteres, começando com `/uploads/` e sem `..`. O sync verifica o formato, o registro do arquivo, seu tipo de imagem e o vínculo com o projeto autorizado. Arquivos fisicamente indisponíveis respondem 404 no download. `maoDeObra` e `equipamentos` aceitam até 30 objetos cada; `funcao`/`nome`, após trim, devem ter de 1 a 60 caracteres, e `qtd` deve ser um inteiro de 1 a 1000. Erros de validação identificam o campo inválido.
 
 ## Orçamentos
 
-As três rotas exigem Bearer token. Cada orçamento retorna `{id, projetoId, nome, descricao, valor, dataCriacao, projeto: {id, titulo, cliente: {id, nome, telefone}}}`. `valor` é um número JSON, conforme o campo `Float` do schema. `descricao` pode retornar `null`.
+GET /api/orcamentos e GET /api/projetos/:id/orcamentos retornam orçamentos próprios. POST /api/projetos/:id/orcamentos exige nome (3–150), descrição opcional (até 2000), e valor positivo de até 999999999.99 para orçamentos simples, ou itens (1–200) e bdi (0–100).
 
-| Método e rota | Autenticação | Corpo | Sucesso | Erros |
-|---|---|---|---|---|
-| `POST /api/projetos/:id/orcamentos` | Bearer | `{nome, descricao?, valor}` | **201** orçamento com projeto e cliente | 400, 401, 404, 500 |
-| `GET /api/projetos/:id/orcamentos` | Bearer | Nenhum | **200** array de orçamentos do projeto | 401, 404, 500 |
-| `GET /api/orcamentos` | Bearer | Nenhum; query opcional `?projetoId=<id>` | **200** até 200 orçamentos de projetos do engenheiro | 400, 401, 500 |
+Cada item contém descricao (1–300), unidade (1–15), codigo opcional (até 60), qtd positiva com até três casas decimais (até 1000000), preco não negativo com até duas casas (até 999999999.99), referencia opcional (até 200). O total precisa ser positivo e respeitar o limite do orçamento. Valores decimais dos itens/BDI podem ser strings ou números com ponto decimal; nenhuma notação científica é aceita. O servidor calcula cada item em centavos com arredondamento, soma o subtotal e arredonda o BDI. Um total recebido do cliente não prevalece sobre o cálculo.
 
-No POST, `nome` deve ser string de 3 a 150 caracteres após trim. `descricao` é uma string opcional, de até 2000 caracteres após trim; ausente, vazia ou só com espaços é gravada como `null`. `null` explícito e outros tipos são inválidos. `valor` deve ser um número finito, maior que zero, no máximo `999999999.99` e com até duas casas decimais; strings numéricas não são aceitas. Cada entrada inválida responde **400** `{message}` identificando o campo.
+O retorno acrescenta itens (qtd/preco/total em strings decimais normalizadas), bdi/subtotal (strings decimais), revisao e atualizadoEm. valor permanece número para compatibilidade. Dados anteriores preservam seu valor e começam sem itens.
 
-Exemplo de corpo: `{ "nome": "Orçamento demonstração", "descricao": "Estrutura e alvenaria", "valor": 12500.5 }`.
+PUT /api/orcamentos/:id exige o corpo completo de valores/nome/itens e revisao inteira positiva. Mantém o projeto, incrementa a revisão e retorna 409 se outra edição já ocorreu. DELETE /api/orcamentos/:id?revisao=N exige revisão atual e retorna 204; inacessível retorna 404. GET /api/orcamentos/:id/pdf gera application/pdf com autenticação, incluindo os itens e a revisão atual. Nenhum desses endpoints aceita projetos de outro engenheiro.
 
-O projeto indicado no caminho deve existir e pertencer ao engenheiro do token, tanto no POST quanto no GET por projeto. Caso contrário, a resposta é **404** `{message: "Projeto não encontrado."}`. O identificador do orçamento e `dataCriacao` são definidos pelo servidor; `projetoId`, `engenheiroId`, datas e quaisquer campos extras no corpo são ignorados.
+## Integração atual do frontend
 
-As duas listagens ordenam por `dataCriacao` decrescente e, em empate, por `id` decrescente. O GET por projeto retorna todos os seus orçamentos; o GET global limita a 200 registros. O filtro global `projetoId` deve ser uma string não vazia após trim; parâmetro vazio, repetido ou em formato de lista/objeto responde **400** `{message: "Informe um projetoId válido."}`.
+Projetos selecionam clienteId e preservam datas opcionais. Diários enviam fotos autenticadas em lotes temporários e confirmam o registro com X-Idempotency-Key. A fila offline é optativa e persiste diários/fotos por conta em IndexedDB; consulta GET /api/rdo/sync/:chave antes de repetir envios. O retorno dessa consulta contém somente o ID recebido e exige propriedade do projeto.
 
-O GET global sempre filtra pela relação `projeto.engenheiroId`. Filtrar um projeto inexistente ou de outro engenheiro retorna **200** `[]`, sem expor sua existência. Token ausente, inválido ou expirado responde **401** nas três rotas. Os dados de projeto e cliente vêm no mesmo `select` do orçamento, sem consultas por item.
-
-O dashboard soma `valor` dos orçamentos de projetos do engenheiro com `dataCriacao` a partir do início do mês corrente. Orçamentos criados agora participam dessa soma.
-
-## WhatsApp — previsto, ainda não implementado
-
-| Método e rota existente | Autenticação | Corpo | Resposta atual | Erros |
-|---|---|---|---|---|
-| `POST /api/whatsapp/enviar-orcamento` | Bearer | Ignorado pelo stub | **501** `{message: "Integração com WhatsApp ainda não implementada."}` | **401** token ausente/inválido/expirado |
-
-Não há provider simulado no servidor, envio Cloud, normalização de telefone ou busca de orçamento implementados nessa rota. A autenticação ocorre antes da resposta 501. A coleção Postman exclui esse endpoint e os endpoints inexistentes.
-
-## Integração atual do front
-
-- Projetos: o formulário seleciona `clienteId` e permite criar o cliente antes de criar o projeto; o cliente fica desabilitado na edição.
-- RDO: o JSON contém `projetoId` e `descricao`. `obraId`/`anotacoes` são apenas aliases de entrada do mapeador, não chaves enviadas. As fotos são enviadas uma por vez antes do sync, que recebe os caminhos `/uploads/`; a listagem usa `GET /api/diarios` e a hora vem de `criadoEm`.
-- Orçamentos: o POST por projeto envia somente `nome`, `descricao` quando preenchida e `valor` numérico. A listagem usa `GET /api/orcamentos`; o front formata `dataCriacao` e lê cliente/telefone da relação com o projeto.
-- Envio ao cliente: o navegador abre `wa.me` com a mensagem pronta, sem chamar a rota 501 de WhatsApp. Há cópia da mensagem e alternativa selecionável quando o clipboard falha. Abrir o link não comprova envio nem altera um status no servidor.
-- SINAPI, itens/BDI, validade, status e impressão do orçamento são recursos do mock, ocultos no caminho real. Não há edição/exclusão de orçamento pela API. Relatórios não aparecem no menu e continuam sem endpoint.
+Orçamentos reais aceitam itens/BDI e mantêm a opção de valor total sem itens. Relatórios, Documentos, SINAPI, ART e Sincronização possuem rotas no menu real. As seções seguintes detalham o contrato ampliado. A demonstração permanece separada por VITE_USE_MOCK.
 
 ## Cobertura automática do contrato
 
-`npm run smoke` tem **46 passos**, preservando os 36 anteriores e acrescentando 10 de orçamentos: criação com cliente/valor numérico, listagens por projeto e global, valor zero e string, isolamento entre engenheiros e ausência de token nas três rotas. Qualquer falha produz exit code 1; a meta é `46 OK, 0 FALHOU`.
+`npm run smoke` agora executa a mesma suíte isolada de `npm test`. A versão histórica tinha 46 passos; as verificações atuais estão em tests/integracao.test.cjs e cobrem carteiras, arquivos privados, idempotência, paginação, migração e limpeza.
 
 A coleção `docs/postman/crm-engenharia.postman_collection.json` tem **45 requisições e 120 asserções em 9 pastas**. A pasta `Orçamentos`, entre `Arquivos` e `Dashboard`, valida criação, listagens, entradas inválidas e projeto de outro engenheiro; `Segurança` cobre 401 nas três rotas. `orcamentoId` é gravado durante a criação e está vazio no ambiente versionado. A meta da execução completa é zero falhas; esses números descrevem a cobertura, não substituem uma execução contra API/banco disponíveis.
+
+## Paginação no servidor
+
+GET /api/clientes, /api/projetos, /api/diarios e /api/orcamentos aceitam pagina (inteiro positivo) e limite (1 a 100, padrão 20). Ao informar pagina, a resposta é `{itens, total, totalGeral, pagina, limite, paginas}`. total conta os registros filtrados; totalGeral conta os registros acessíveis antes dos filtros. Páginas após o fim são ajustadas para a última. Sem pagina, o array legado continua disponível para integrações e seleção de projetos/clientes.
+
+Os filtros paginados são busca (termos em ordem livre, sem diferenciar caixa/acentos), status/prioridade/engenheiro para projetos, projetoId/de/ate para diários e projetoId para orçamentos. Datas usam YYYY-MM-DD e o intervalo inclui a data final. Valores inválidos retornam 400. Ordenações: original; nome/data/prioridade em projetos; maior/menor em orçamentos. A ordenação tem desempate por ID. Orçamentos acrescentam soma: valor de todos os registros filtrados, independentemente da página.
+
+## Ciclo de vida das fotos e novas tentativas
+
+POST /api/projetos/:id/arquivos aceita `?temporario=true&loteId=<chave>` para fotos de um diário em preparação. loteId tem 16 a 100 caracteres alfanuméricos/hífen. Repetir lote e nome no mesmo projeto retorna o arquivo já recebido. Uploads temporários não aparecem no repositório definitivo, mas podem ser lidos pelo dono do projeto e usados no diário.
+
+POST /api/rdo/sync valida se cada foto é um arquivo de imagem do projeto autorizado. A criação do diário e a confirmação dos uploads ocorrem na mesma transação. O header opcional X-Idempotency-Key (16 a 100 caracteres alfanuméricos/hífen) permite repetir a mesma operação sem criar outro diário; reutilizá-lo para conteúdo diferente retorna 409. Temporários sem confirmação por mais de 24 horas são limpos pelo servidor.
+
+Os arquivos antigos não são classificados como temporários pela migração. O Docker mantém uploads_data. O backup deve incluir banco e arquivos físicos.
+
+## Testes após a auditoria
+
+As verificações recomendadas são `npm test` e `npm run test:e2e`, que usam schemas e diretórios temporários e limpam os dados. O smoke é um alias de npm test. A coleção Postman acima documenta a versão anterior às regras de carteira e download autenticado; prefira a suíte isolada para validar as novas permissões.
+
+## Relatórios reais
+
+GET /api/relatorios lista metadados privados. POST recebe `{tipo, projeto, de, ate, formato}`: tipo é projetos/diarios/orcamentos; projeto é o ID ou null; de/ate são YYYY-MM-DD ou null; formato é csv/pdf, padrão csv. Datas inválidas, tipos/formato desconhecidos e intervalos invertidos retornam 400; projeto inacessível retorna 404. Projetos filtram dataInicio, diários usam data e orçamentos usam dataCriacao. O dia final é inclusivo. Mais de 10.000 linhas retorna 422.
+
+O POST devolve 201 com metadados e armazena um instantâneo dos dados, separado por engenheiro. GET /api/relatorios/:id/download devolve CSV com BOM ou PDF; DELETE /api/relatorios/:id retorna 204. Arquivos gerados recebem Cache-Control private, no-store. IDs de outra conta retornam 404. Células CSV que poderiam iniciar fórmulas recebem apóstrofo.
+
+## SINAPI importado
+
+GET /api/sinapi/tabelas lista referências da conta com UF, competência, regime, fonte, SHA-256, data e contagem. POST /api/sinapi/importar recebe multipart com arquivo CSV UTF-8 (até 10 MB / 50.000 itens), uf, competencia AAAA-MM, regime desonerado/nao_desonerado e fonte (URL HTTPS da CAIXA). Cabeçalho exato: codigo;descricao;unidade;preco. Aceita delimitador vírgula ou ponto e vírgula e campos entre aspas. Códigos repetidos invalidam todo o arquivo, sem importação parcial. Preço vazio/zero vira null. Mesmo arquivo/referência/conta não duplica a tabela. Retorna 201 inclusive se a importação já existia.
+
+GET /api/sinapi?tabelaId=ID&busca=TEXTO exige referência própria; retorna até 30 resultados por código crescente, com preços decimais em strings ou null. Refine a busca para outros resultados. Referência inacessível retorna 404. A origem é declarada pelo usuário e não certificada; não há download remoto automático de preços.
+
+## WhatsApp Cloud API
+
+GET /api/whatsapp/configuracao devolve apenas disponibilidade e nome do modelo, sem segredos. GET /api/whatsapp/envios aceita orcamentoId opcional e lista até 100 tentativas próprias, com data, destinatário, revisão, situação e eventual erro sanitizado.
+
+POST /api/whatsapp/enviar-orcamento recebe `{orcamentoId, revisao, chave, consentimento:true}`; chave tem 16–100 caracteres alfanuméricos/hífen. Usa o telefone do cliente do orçamento próprio e quatro parâmetros de modelo aprovado: cliente, orçamento, projeto, valor total. Sem configuração retorna 503; confirmação ausente 400; orçamento inacessível 404; revisão/chave incompatível 409. Retorna 202 com o estado da tentativa, que pode ser aceito, falhou ou incerto. Repetir a chave não dispara outra mensagem. Falha ambígua não causa nova tentativa automática.
+
+POST /api/whatsapp/envios/:id/revisar exige `{confirmacao:"nao_enviado"}`. Somente tentativas incertas ou processamentos interrompidos há mais de um minuto podem ser marcados como revisados pela conta dona. A operação não envia mensagem; libera uma próxima tentativa explícita após conferência externa.
+
+GET /api/whatsapp/webhook valida hub.mode, hub.verify_token e devolve hub.challenge. POST não usa JWT: exige X-Hub-Signature-256 válido sobre o corpo original, com WHATSAPP_APP_SECRET, e objeto whatsapp_business_account. Apenas statuses do WHATSAPP_PHONE_ID configurado são processados. Estados sent/delivered/read/failed são persistidos por ID do provedor, inclusive se o evento chegar antes da resposta de envio. Eventos antigos não fazem uma entrega/leitura regredir. Eventos assinados ausentes/inválidos retornam 403. Detalhes de configuração: modulos.md.
+
+## Fichas auxiliares de ART
+
+GET/POST /api/arts lista/cria fichas próprias, com projetoId, registroProfissional, uf, atividade, objeto, valorContrato, dataInicio, dataFim opcional, status, numero/dataRegistro/anexoId/observacoes opcionais. Status permitidos: rascunho, protocolada, registrada, baixada, cancelada. Datas usam YYYY-MM-DD; fim não precede início; registro não é futuro. Registrada/baixada exigem número, data e PDF não temporário do mesmo projeto. O sistema não certifica os dados ou o documento do CREA.
+
+PUT /api/arts/:id exige corpo completo e revisao atual; conflito retorna 409. DELETE /api/arts/:id?revisao=N exige revisão atual e status rascunho; outros estados retornam 409. GET /api/arts/:id/pdf devolve ficha auxiliar que informa não ser uma ART registrada. Acesso de outra conta retorna 404. Anexos continuam usando download autenticado do repositório.
